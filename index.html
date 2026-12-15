@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CineBible"><meta name="theme-color" content="#0f1115">
-<title>Cinematography Bible v0.7.1</title>
+<title>Cinematography Bible v0.9.0</title>
 <style>
 :root{--bg:#0f1115;--bg2:#1a1e28;--panel:#1b1f29;--panel2:#242a37;--ink:#eef0f4;--mute:#9aa3b2;--line:#2d3443;--acc:#f0b84a;--acc2:#ffd27a;--onacc:#1a1405;--accbg:rgba(240,184,74,.14);--warn:#ffcf70;--warnbg:rgba(240,184,74,.12);--ok:#7fd6a8;--okbg:rgba(127,214,168,.12);--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
-:root[data-theme=light]{--bg:#f4f0e7;--bg2:#ebe5d6;--panel:#fffdf8;--panel2:#f6f1e5;--ink:#1d2027;--mute:#666b78;--line:#ddd5c3;--acc:#b06a12;--acc2:#d98f22;--onacc:#fff;--accbg:rgba(176,106,18,.12);--warn:#8a5200;--warnbg:#fbefd5;--ok:#1f6b49;--okbg:#e2f1e9;--shadow:0 8px 22px rgba(60,50,30,.13);color-scheme:light}
+:root[data-theme=light]{--bg:#f4f0e7;--bg2:#ebe5d6;--panel:#fffdf8;--panel2:#f6f1e5;--ink:#1d2027;--mute:#666b78;--line:#ddd5c3;--acc:#b06a12;--acc2:#d98f22;--onacc:#fff;--accbg:rgba(176,106,18,.12);--warn:#8a5200;--warnbg:#fbefd5;--ok:#1f6b49;--okbg:#e2f1e9;--shadow:0 8px 22px rgba(60,50,30,.13);--dayFg:#8a5200;--nightFg:#34439e;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg) radial-gradient(1100px 480px at 75% -10%,var(--bg2),transparent);font:16px/1.55 "Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -19,7 +19,7 @@ button:disabled{opacity:.4;cursor:default}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:12px;align-items:center}
 .brand>svg{width:34px;height:34px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:18px;margin:0;letter-spacing:.01em}
+h1{font-size:18px;margin:0;letter-spacing:.01em;font-family:var(--fh,inherit)}
 header p{margin:0;color:var(--mute);font-size:12px}
 .mnu{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 .mb{background:none;border:0;padding:9px 12px;border-radius:8px;cursor:pointer;min-height:40px}
@@ -31,7 +31,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 .btn.alt:hover:not(:disabled){background:var(--accbg)}
 #drop{margin:28px 18px;padding:48px 18px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute);background:var(--panel)}
 #drop.over{border-color:var(--acc);background:var(--accbg)}
-#drop h2{margin:8px 0 6px;font-size:24px;color:var(--ink)}
+#drop h2{margin:8px 0 6px;font-size:24px;color:var(--ink);font-family:var(--fh,inherit)}
 #drop p{max-width:480px;margin:0 auto 18px}
 .dz-ico svg{width:48px;height:48px;stroke:var(--acc);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #status{margin:0 18px;color:var(--mute);min-height:22px}
@@ -94,7 +94,7 @@ summary{cursor:pointer;font-weight:600}
 .frm input{flex:1 1 150px;width:auto}
 .hero{display:flex;gap:22px;align-items:center;margin:8px 0 22px;flex-wrap:wrap}
 .hero img{max-height:96px;max-width:240px;border-radius:10px}
-.hero h2{margin:0;font:700 38px/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.hero h2{margin:0;font-weight:700;font-size:38px;line-height:1.1;font-family:var(--fh,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif)}
 .hero p{margin:4px 0 0;color:var(--mute)}
 .bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .big{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
@@ -117,10 +117,8 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:12px;border-to
 .chip.sc b{color:var(--acc);font-size:15px}
 .chip.sc .ie{color:var(--mute);font-size:11px;font-weight:600}
 .td{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--panel);color:var(--mute)}
-.td.d{background:rgba(240,184,74,.2);color:var(--acc2)}
-.td.n{background:rgba(110,130,255,.22);color:#a9b8ff}
-:root[data-theme=light] .td.d{color:#8a5200}
-:root[data-theme=light] .td.n{color:#34439e}
+.td.d{background:var(--dayBg,rgba(240,184,74,.2));color:var(--dayFg,var(--acc2))}
+.td.n{background:var(--nightBg,rgba(110,130,255,.22));color:var(--nightFg,#a9b8ff)}
 .calw{overflow-x:auto;margin-bottom:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));gap:6px;min-width:740px}
 .wd{font-size:12px;color:var(--mute);font-weight:700;padding:4px 6px}
@@ -139,6 +137,38 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:12px;border-to
 .rr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .rr.ok{opacity:.65}.rr span{flex:1 1 200px;font-size:14px}.rr small{color:var(--mute)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rhead{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+@media (max-width:820px){.rhead{grid-template-columns:1fr}}
+.rhead .card{margin-bottom:12px}
+.fl select,.pair select{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px;width:100%}
+.fl textarea{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;font:inherit;width:100%}
+.fl.dayf input{font-size:24px;font-weight:800;color:var(--acc)}
+.pair{display:flex;gap:6px}
+.kbig{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:14px}
+@media (max-width:640px){.kbig{grid-template-columns:1fr}}
+.fl.big>span{font-size:14px;color:var(--acc);letter-spacing:.1em;font-weight:800}
+.fl.big select{font-size:19px;font-weight:700;min-height:60px}
+.stp{display:flex;gap:6px}
+.stp input{flex:1;min-width:0;font-size:32px;font-weight:800;text-align:center;min-height:60px}
+.stp button{min-width:48px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;color:var(--ink);font-size:24px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap}
+.fl.notes textarea{background:var(--warnbg);border:1px solid var(--acc);border-left:6px solid var(--acc)}
+.fl.notes>span{color:var(--warn)}
+.rowc{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+@media (max-width:760px){.rowc{grid-template-columns:1fr}}
+.sst{display:flex;align-items:baseline;gap:5px}
+.sst .k{font-size:11px;color:var(--mute);font-weight:800;letter-spacing:.08em}
+.sst b{font-size:28px;color:var(--acc);margin-right:12px}
+.rl1{font-size:14px}.rdesc{font-size:13px;color:var(--mute);font-style:italic;margin-top:2px}
+.rnote{font-size:13px;background:var(--warnbg);color:var(--warn);border-left:4px solid var(--acc);padding:3px 8px;margin-top:4px;border-radius:6px}
+.racts{display:flex;gap:6px;flex-wrap:wrap}
+.gh{font-size:14px;margin:16px 0 8px;color:var(--mute)}
+.rnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.rnav select,.rnav input{flex:1 1 200px;min-height:46px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.newclip{border-color:var(--acc)}
+.motif{margin-left:auto;color:var(--acc);opacity:.22}.motif svg{width:96px;height:96px;display:block}
+.look select,.look textarea{width:100%;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit}
+.look textarea{min-height:110px;font:12px/1.4 monospace}
 </style>
 </head>
 <body>
@@ -163,7 +193,7 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:12px;border-to
   <section class="col"><div id="view"></div></section>
 </main>
 <section id="home" class="tab"></section><section id="ctrl" class="tab"></section><section id="locs" class="tab"></section><section id="eqs" class="tab"></section><section id="tline" class="tab"></section><section id="rep" class="tab"></section><section id="sched" class="tab"></section>
-<footer>Cinematography Bible v0.7.1 &nbsp;|&nbsp; Developed by LeeDev &nbsp;|&nbsp; &copy; 2026 LeeDev. All rights reserved.</footer>
+<footer>Cinematography Bible v0.9.0 &nbsp;|&nbsp; Developed by LeeDev &nbsp;|&nbsp; &copy; 2026 LeeDev. All rights reserved.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 //CORE-START
@@ -227,10 +257,13 @@ function extractScenes(pages){
       else if(cur){cur.lines.push(l);cur.endPage=pi+1;}
     }
   });
+  const cnt={};
+  scenes.forEach(s=>{const i=Math.min(...s.lines.filter(x=>x.trim()).map(x=>x.match(/^ */)[0].length),99);s._i=i;if(i<99)cnt[i]=(cnt[i]||0)+1;});
+  const base=+Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])[0]||0;
   for(const s of scenes){
-    const ind=Math.min(...s.lines.filter(x=>x.trim()).map(x=>x.match(/^ */)[0].length),99);
-    s.text=s.lines.map(x=>x.slice(ind===99?0:ind)).join("\n").replace(/\n{3,}/g,"\n\n").trim();
-    delete s.lines;
+    const ind=Math.min(s._i,base);
+    s.text=s.lines.map(x=>x.slice(ind)).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+    delete s.lines;delete s._i;
   }
   resolveTimes(scenes);
   return scenes;
@@ -366,17 +399,56 @@ function toCSV(rows){
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   return[REPCOLS.map(q).join(",")].concat(rows.map(r=>REPCOLS.map(c=>q(r[c])).join(","))).join("\r\n");
 }
+const CAMS={
+ "ARRI ALEXA 35":{nd:["Clear","0.6","1.2","1.8"],fps:["12","18","23.976","24","25","29.97","30","32","36","40","45","48","50","60","72","75","90","96","100","110","120"]},
+ "ARRI ALEXA Mini LF":{nd:["Clear","0.6","1.2","1.8"],fps:["12","18","23.976","24","25","29.97","30","32","36","40","48","50","60","72","75","90"]},
+ "ARRI ALEXA Mini":{nd:["Clear","0.6","1.2","2.1"],fps:["12","18","23.976","24","25","29.97","30","32","36","40","48","50","60","72","75","90","96","100","120","150","200"]},
+ "Other camera":{nd:["Clear","0.3","0.6","0.9","1.2","1.5","1.8","2.1"],fps:["23.976","24","25","29.97","30","48","50","60","100","120"]}
+};
+const TST=["1","1.1","1.2","1.3","1.4","1.5","1.6","1.8","2","2.2","2.5","2.8","3.2","3.5","4","4.5","5","5.6","6.3","7.1","8","9","10","11","13","14","16","18","20","22"];
+const TEN=["1","2","3","4","5","6","7","8","9"];
+const FOCALS=["10","12","14","16","18","20","21","24","25","27","28","29","32","35","40","45","50","55","65","75","85","100","105","135","150","180","200"];
+const LENSES=["ZEISS Supreme Prime","ARRI Signature Prime","Cooke S4/i","Leitz Summilux-C","DZOFilm ARLES Lustre"];
+const FILTERS=["Pro-Mist 1/8","Pro-Mist 1/4","Pro-Mist 1/2","Polarizer","ND 0.3","ND 0.6","ND 0.9","ND 1.2"];
+const ISOS=Array.from({length:64},(_,i)=>String((i+1)*100)),WBS=Array.from({length:91},(_,i)=>String(2000+i*100)),CCS=Array.from({length:33},(_,i)=>String(i-16));
+function fmtT(b,t){return b?"T"+b+(t&&t!=="0"?" "+t+"/10":""):"";}
+function parseT(s){const m=String(s||"").trim().match(/^T?\s*(\d+(?:\.\d+)?)(?:\s+(\d)\s*\/\s*10)?$/i);return m?{tb:m[1],tt:m[2]||""}:{tb:"",tt:""};}
+function fmtWB(w,c){return w?String(w)+(c&&c!=="0"?" "+(+c>0?"+":"")+c+" CC":""):"";}
+function parseWB(s){const m=String(s||"").trim().match(/^(\d{3,5})\s*K?(?:\s+([+-]?\d+)\s*CC)?$/i);return m?{wb:m[1],cc:m[2]?String(parseInt(m[2],10)):"0"}:{wb:"",cc:"0"};}
+function nextCard(c){const m=String(c||"").trim().match(/^([A-Za-z]+)(\d+)$/);return m?m[1].toUpperCase()+String(+m[2]+1).padStart(m[2].length,"0"):"";}
+function castOf(text){
+  const out=[];
+  String(text||"").split("\n").forEach(l=>{
+    const ind=l.match(/^ */)[0].length,t=l.trim();
+    if(!t||t[0]==="("||(ind<14&&!/^[A-Z][A-Z0-9 .'\-]{1,28}\s*\((?:CONT'?D\.?|V\.?O\.?|O\.?S\.?|O\.?C\.?)\)\s*$/.test(t)))return;
+    const n=t.replace(/\s*\((?:CONT'?D\.?|V\.?O\.?|O\.?S\.?|O\.?C\.?|OFF|ON PHONE|FILTERED)\)\s*$/i,"").trim();
+    if(/^[A-Z][A-Z0-9 .'\-\/]{1,28}$/.test(n)&&!/(:|\bTO\b|^FADE|^CUT|^DISSOLVE|^CONTINUED|^MORE)/.test(n)&&!out.includes(n))out.push(n);
+  });
+  return out;
+}
+function blurb(text){
+  const ls=String(text||"").split("\n"),out=[];
+  for(const l of ls){
+    if(!l.trim()){if(out.length)break;continue;}
+    if(l.match(/^ */)[0].length>=8||/^[A-Z][A-Z0-9 .'\-]{1,28}(\s*\(.*\))?$/.test(l.trim())){if(out.length)break;continue;}
+    out.push(l.trim());
+  }
+  let t=out.join(" ").replace(/\s+/g," ");
+  if(!t){const f=ls.find(x=>{const n=x.match(/^ */)[0].length;return x.trim()&&n>=8&&n<20;});t=f?f.trim():"";}
+  if(t.length>170){const c=t.slice(0,170),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("? "),c.lastIndexOf("! "));t=k>60?c.slice(0,k+1):c.slice(0,c.lastIndexOf(" "))+"...";}
+  return t;
+}
 //CORE-END
 const T={
- en:{title:"Cinematography Bible",sub:"Version 0.7.1",pick:"Choose script PDF",drop:"or drop the file here",read:"Reading page",scenes:"scenes",pages:"script pages",places:"locations",filter:"Filter by number, location or time",none:"Select a scene to read it.",save:"Save project",paste:"Paste notes from other departments",hint:"One note per line, like: SCENE 4: Jimmy Jib",sortBtn:"Sort notes",apply:"Apply",openP:"Open project",ttl:"Film title",dop:"DOP name",equip:"Equipment for this scene",addEq:"Add equipment, press Enter",notes:"Notes",prev:"Previous",next:"Next",unsorted:"Unsorted notes",kept:"Notes kept for scenes: ",mNew:"New project",mUpd:"Update script draft",tScenes:"Scenes",tLocs:"Locations",tEq:"Equipment",tSch:"Schedule",noEq:"No equipment added to any scene yet.",unused:"Not used yet: ",schHint:"Upload your shooting schedule as a PDF, check what the app found, then add it. You can also add days by hand.",tHome:"Home",tCtrl:"Control scene",dir:"Director",logo:"Choose logo",allSc:"All scenes",upSch:"Upload shooting schedule (PDF)",reading:"Reading the schedule...",noSch:"No days or scenes recognised in this PDF. Send it to the team and the reader will be adapted.",review:"Check what was found, fix anything wrong, then add:",addDays:"Add to schedule",startH:"Start with your script",startP:"Load the script PDF. The app splits it into scenes and builds your Bible. Everything stays on this device.",theme:"Light / Dark",tapAdd:"Tap to add or remove",tRep:"Camera report",repHead:"Report header",fCam:"Camera letter",fCard:"Card / roll (like Z001)",fDay:"Shooting day",fDate:"Date",fAc:"Camera assistant",repEntry:"New clip",repRows:"Clips on this card",sentL:"sent",queued:"waiting",repSync:"Google Sheet",urlL:"Script web app URL",tokL:"Secret token",btnTest:"Test connection",btnSend:"Send to Google Sheet",btnCsv:"Download CSV",needCard:"Fill in the card / roll first.",sending:"Sending...",sentOk:"Sent. The rows are in the sheet.",offl:"Could not reach the sheet. Everything is saved on this device. Press Send again when you have internet.",connOk:"Connected. Tabs: ",btnAdd:"Add clip",btnTake:"Add + next take",btnShot:"Add + next shot",pendL:"waiting to send",noUrl:"Paste the script URL and the token first.",tTl:"Timeline",tlHint:"Upload your production timeline (calendar PDF). The app reads each date, shows it as a calendar and marks the shooting days. When a day's scenes are ready, open the day and add them.",upTl:"Upload production timeline (PDF)",noTl:"No calendar found in this PDF. Send it to the team and the reader will be adapted.",tlDays:"days with events",tlShoot:"shooting days found",yearL:"Year of the first month",setName:"Set or location",suggest:"Suggest scenes from location",saveDay:"Save day",addTl:"Add to timeline",dayName:"Day name",dayScenes:"Scenes, like 33, 34, 72 or 10-12",addDay:"Add day",badSc:"Not in the script: ",unsch:"Not scheduled yet",confirmNew:"Start a new project? The current project in this browser will be replaced. Use Save project first if you want to keep it.",gap:"Missing scene numbers: ",dup:"Repeated scene numbers: ",ok:"Scene numbering is continuous.",nohead:"No scene headings found. Is this a screenplay PDF with selectable text?",pg:"Page"},
- id:{title:"Cinematography Bible",sub:"Versi 0.7.1",pick:"Pilih PDF skenario",drop:"atau tarik filenya ke sini",read:"Membaca halaman",scenes:"adegan",pages:"halaman skenario",places:"lokasi",filter:"Cari nomor, lokasi atau waktu",none:"Pilih adegan untuk membacanya.",save:"Simpan proyek",paste:"Tempel catatan dari departemen lain",hint:"Satu catatan per baris, contoh: SCENE 4: Jimmy Jib",sortBtn:"Urutkan catatan",apply:"Terapkan",openP:"Buka proyek",ttl:"Judul film",dop:"Nama DOP",equip:"Peralatan untuk adegan ini",addEq:"Tambah peralatan, tekan Enter",notes:"Catatan",prev:"Sebelumnya",next:"Berikutnya",unsorted:"Catatan belum terurut",kept:"Catatan dipertahankan untuk adegan: ",mNew:"Proyek baru",mUpd:"Perbarui draf skenario",tScenes:"Adegan",tLocs:"Lokasi",tEq:"Peralatan",tSch:"Jadwal",noEq:"Belum ada peralatan di adegan mana pun.",unused:"Belum dipakai: ",schHint:"Unggah jadwal syuting sebagai PDF, periksa hasil bacaan aplikasi, lalu tambahkan. Kamu juga bisa menambah hari secara manual.",tHome:"Beranda",tCtrl:"Control scene",dir:"Sutradara",logo:"Pilih logo",allSc:"Semua adegan",upSch:"Unggah jadwal syuting (PDF)",reading:"Membaca jadwal...",noSch:"Tidak ada hari atau adegan yang dikenali di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",review:"Periksa hasilnya, perbaiki jika salah, lalu tambahkan:",addDays:"Tambahkan ke jadwal",startH:"Mulai dari skenario",startP:"Muat PDF skenario. Aplikasi memecahnya menjadi adegan dan menyusun Bible-mu. Semua tetap di perangkat ini.",theme:"Terang / Gelap",tapAdd:"Ketuk untuk menambah atau menghapus",tRep:"Camera report",repHead:"Kepala laporan",fCam:"Huruf kamera",fCard:"Kartu / roll (contoh Z001)",fDay:"Hari syuting",fDate:"Tanggal",fAc:"Camera assistant",repEntry:"Klip baru",repRows:"Klip di kartu ini",sentL:"terkirim",queued:"menunggu",repSync:"Google Sheet",urlL:"URL web app script",tokL:"Token rahasia",btnTest:"Tes koneksi",btnSend:"Kirim ke Google Sheet",btnCsv:"Unduh CSV",needCard:"Isi kartu / roll dulu.",sending:"Mengirim...",sentOk:"Terkirim. Barisnya sudah ada di sheet.",offl:"Sheet tidak terjangkau. Semua tersimpan di perangkat ini. Tekan Kirim lagi saat ada internet.",connOk:"Terhubung. Tab: ",btnAdd:"Tambah klip",btnTake:"Tambah + take berikutnya",btnShot:"Tambah + shot berikutnya",pendL:"menunggu dikirim",noUrl:"Tempel URL script dan token dulu.",tTl:"Linimasa",tlHint:"Unggah linimasa produksi (PDF kalender). Aplikasi membaca setiap tanggal, menampilkannya sebagai kalender dan menandai hari syuting. Saat adegan sebuah hari sudah siap, buka harinya dan tambahkan.",upTl:"Unggah linimasa produksi (PDF)",noTl:"Tidak ada kalender di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",tlDays:"hari berisi kegiatan",tlShoot:"hari syuting ditemukan",yearL:"Tahun bulan pertama",setName:"Set atau lokasi",suggest:"Sarankan adegan dari lokasi",saveDay:"Simpan hari",addTl:"Tambahkan ke linimasa",dayName:"Nama hari",dayScenes:"Adegan, contoh 33, 34, 72 atau 10-12",addDay:"Tambah hari",badSc:"Tidak ada di skenario: ",unsch:"Belum dijadwalkan",confirmNew:"Mulai proyek baru? Proyek saat ini di browser ini akan diganti. Gunakan Simpan proyek dulu jika ingin menyimpannya.",gap:"Nomor adegan yang hilang: ",dup:"Nomor adegan ganda: ",ok:"Penomoran adegan lengkap.",nohead:"Judul adegan tidak ditemukan. Apakah ini PDF skenario dengan teks yang bisa dipilih?",pg:"Hal."}
+ en:{title:"Cinematography Bible",sub:"Version 0.9.0",pick:"Choose script PDF",drop:"or drop the file here",read:"Reading page",scenes:"scenes",pages:"script pages",places:"locations",filter:"Filter by number, location or time",none:"Select a scene to read it.",save:"Save project",paste:"Paste notes from other departments",hint:"One note per line, like: SCENE 4: Jimmy Jib",sortBtn:"Sort notes",apply:"Apply",openP:"Open project",ttl:"Film title",dop:"DOP name",equip:"Equipment for this scene",addEq:"Add equipment, press Enter",notes:"Notes",prev:"Previous",next:"Next",unsorted:"Unsorted notes",kept:"Notes kept for scenes: ",mNew:"New project",mUpd:"Update script draft",tScenes:"Scenes",tLocs:"Locations",tEq:"Equipment",tSch:"Schedule",noEq:"No equipment added to any scene yet.",unused:"Not used yet: ",schHint:"Upload your shooting schedule as a PDF, check what the app found, then add it. You can also add days by hand.",tHome:"Home",tCtrl:"Control scene",dir:"Director",logo:"Choose logo",allSc:"All scenes",upSch:"Upload shooting schedule (PDF)",reading:"Reading the schedule...",noSch:"No days or scenes recognised in this PDF. Send it to the team and the reader will be adapted.",review:"Check what was found, fix anything wrong, then add:",addDays:"Add to schedule",startH:"Start with your script",startP:"Load the script PDF. The app splits it into scenes and builds your Bible. Everything stays on this device.",theme:"Light / Dark",tapAdd:"Tap to add or remove",tRep:"Camera report",repHead:"Report header",fCam:"Camera letter",fCard:"Card / roll (like Z001)",fDay:"Shooting day",fDate:"Date",fAc:"Camera assistant",repEntry:"New clip",repRows:"Clips on this card",sentL:"sent",queued:"waiting",repSync:"Google Sheet",urlL:"Script web app URL",tokL:"Secret token",btnTest:"Test connection",btnSend:"Send to Google Sheet",btnCsv:"Download CSV",needCard:"Fill in the card / roll first.",sending:"Sending...",sentOk:"Sent. The rows are in the sheet.",offl:"Could not reach the sheet. Everything is saved on this device. Press Send again when you have internet.",connOk:"Connected. Tabs: ",btnAdd:"Add clip",btnTake:"Add + next take",btnShot:"Add + next shot",pendL:"waiting to send",noUrl:"Paste the script URL and the token first.",bubDay:"Day",bubCam:"Camera and card",fModel:"Camera",fLetter:"Letter",fCardSel:"Card / roll",newCard:"+ New card",cardPrompt:"Card / roll name (like Z001):",fScene:"SCENE",fShot:"SHOT",fTake:"TAKE",fClip:"Clip",fLens:"Lens",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (external)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Scene description (stays on this iPad)",fNotes:"Notes (goes to the sheet)",resetDesc:"Reset from script",addOpt:"+ Add...",addPrompt:"Type the new option:",otherScene:"Type the scene or test name:",needScene:"Choose the scene first.",editB:"Edit",doneB:"Done",delB:"Delete",delQ:"Delete this clip?",todayB:"Today",searchPh:"Search scene, location, character, equipment, lens, note...",noRes:"Nothing found.",noClips:"No clips for this day yet.",cardL:"Card",newClip:"New clip",confirmSend:"Replace the table in tab {card} of the Google Sheet with these {n} clips?",inSync:"All changes are in the sheet.",notSent:"Changes not sent yet.",lastSent:"Last sent: ",btnSendCard:"Send whole card",btnCsvCard:"Download CSV (this card)",createdTab:"A new tab was created.",look:"Look of this project",themeImp:"Import theme",themeExp:"Export theme",themeAp:"Apply",themePh:"Paste theme JSON here",themeBad:"That theme could not be read.",repOpen:"Camera report",tTl:"Timeline",tlHint:"Upload your production timeline (calendar PDF). The app reads each date, shows it as a calendar and marks the shooting days. When a day's scenes are ready, open the day and add them.",upTl:"Upload production timeline (PDF)",noTl:"No calendar found in this PDF. Send it to the team and the reader will be adapted.",tlDays:"days with events",tlShoot:"shooting days found",yearL:"Year of the first month",setName:"Set or location",suggest:"Suggest scenes from location",saveDay:"Save day",addTl:"Add to timeline",dayName:"Day name",dayScenes:"Scenes, like 33, 34, 72 or 10-12",addDay:"Add day",badSc:"Not in the script: ",unsch:"Not scheduled yet",confirmNew:"Start a new project? The current project in this browser will be replaced. Use Save project first if you want to keep it.",gap:"Missing scene numbers: ",dup:"Repeated scene numbers: ",ok:"Scene numbering is continuous.",nohead:"No scene headings found. Is this a screenplay PDF with selectable text?",pg:"Page"},
+ id:{title:"Cinematography Bible",sub:"Versi 0.9.0",pick:"Pilih PDF skenario",drop:"atau tarik filenya ke sini",read:"Membaca halaman",scenes:"adegan",pages:"halaman skenario",places:"lokasi",filter:"Cari nomor, lokasi atau waktu",none:"Pilih adegan untuk membacanya.",save:"Simpan proyek",paste:"Tempel catatan dari departemen lain",hint:"Satu catatan per baris, contoh: SCENE 4: Jimmy Jib",sortBtn:"Urutkan catatan",apply:"Terapkan",openP:"Buka proyek",ttl:"Judul film",dop:"Nama DOP",equip:"Peralatan untuk adegan ini",addEq:"Tambah peralatan, tekan Enter",notes:"Catatan",prev:"Sebelumnya",next:"Berikutnya",unsorted:"Catatan belum terurut",kept:"Catatan dipertahankan untuk adegan: ",mNew:"Proyek baru",mUpd:"Perbarui draf skenario",tScenes:"Adegan",tLocs:"Lokasi",tEq:"Peralatan",tSch:"Jadwal",noEq:"Belum ada peralatan di adegan mana pun.",unused:"Belum dipakai: ",schHint:"Unggah jadwal syuting sebagai PDF, periksa hasil bacaan aplikasi, lalu tambahkan. Kamu juga bisa menambah hari secara manual.",tHome:"Beranda",tCtrl:"Control scene",dir:"Sutradara",logo:"Pilih logo",allSc:"Semua adegan",upSch:"Unggah jadwal syuting (PDF)",reading:"Membaca jadwal...",noSch:"Tidak ada hari atau adegan yang dikenali di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",review:"Periksa hasilnya, perbaiki jika salah, lalu tambahkan:",addDays:"Tambahkan ke jadwal",startH:"Mulai dari skenario",startP:"Muat PDF skenario. Aplikasi memecahnya menjadi adegan dan menyusun Bible-mu. Semua tetap di perangkat ini.",theme:"Terang / Gelap",tapAdd:"Ketuk untuk menambah atau menghapus",tRep:"Camera report",repHead:"Kepala laporan",fCam:"Huruf kamera",fCard:"Kartu / roll (contoh Z001)",fDay:"Hari syuting",fDate:"Tanggal",fAc:"Camera assistant",repEntry:"Klip baru",repRows:"Klip di kartu ini",sentL:"terkirim",queued:"menunggu",repSync:"Google Sheet",urlL:"URL web app script",tokL:"Token rahasia",btnTest:"Tes koneksi",btnSend:"Kirim ke Google Sheet",btnCsv:"Unduh CSV",needCard:"Isi kartu / roll dulu.",sending:"Mengirim...",sentOk:"Terkirim. Barisnya sudah ada di sheet.",offl:"Sheet tidak terjangkau. Semua tersimpan di perangkat ini. Tekan Kirim lagi saat ada internet.",connOk:"Terhubung. Tab: ",btnAdd:"Tambah klip",btnTake:"Tambah + take berikutnya",btnShot:"Tambah + shot berikutnya",pendL:"menunggu dikirim",noUrl:"Tempel URL script dan token dulu.",bubDay:"Hari",bubCam:"Kamera dan kartu",fModel:"Kamera",fLetter:"Huruf",fCardSel:"Kartu / roll",newCard:"+ Kartu baru",cardPrompt:"Nama kartu / roll (contoh Z001):",fScene:"ADEGAN",fShot:"SHOT",fTake:"TAKE",fClip:"Klip",fLens:"Lensa",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (eksternal)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Deskripsi adegan (hanya di iPad ini)",fNotes:"Catatan (masuk ke sheet)",resetDesc:"Ambil ulang dari skenario",addOpt:"+ Tambah...",addPrompt:"Ketik opsi baru:",otherScene:"Ketik nama adegan atau tes:",needScene:"Pilih adegan dulu.",editB:"Ubah",doneB:"Selesai",delB:"Hapus",delQ:"Hapus klip ini?",todayB:"Hari ini",searchPh:"Cari adegan, lokasi, karakter, peralatan, lensa, catatan...",noRes:"Tidak ditemukan.",noClips:"Belum ada klip untuk hari ini.",cardL:"Kartu",newClip:"Klip baru",confirmSend:"Ganti tabel di tab {card} Google Sheet dengan {n} klip ini?",inSync:"Semua perubahan sudah di sheet.",notSent:"Perubahan belum terkirim.",lastSent:"Terakhir dikirim: ",btnSendCard:"Kirim satu kartu penuh",btnCsvCard:"Unduh CSV (kartu ini)",createdTab:"Tab baru dibuat.",look:"Tampilan proyek ini",themeImp:"Impor tema",themeExp:"Ekspor tema",themeAp:"Terapkan",themePh:"Tempel JSON tema di sini",themeBad:"Tema tidak bisa dibaca.",repOpen:"Camera report",tTl:"Linimasa",tlHint:"Unggah linimasa produksi (PDF kalender). Aplikasi membaca setiap tanggal, menampilkannya sebagai kalender dan menandai hari syuting. Saat adegan sebuah hari sudah siap, buka harinya dan tambahkan.",upTl:"Unggah linimasa produksi (PDF)",noTl:"Tidak ada kalender di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",tlDays:"hari berisi kegiatan",tlShoot:"hari syuting ditemukan",yearL:"Tahun bulan pertama",setName:"Set atau lokasi",suggest:"Sarankan adegan dari lokasi",saveDay:"Simpan hari",addTl:"Tambahkan ke linimasa",dayName:"Nama hari",dayScenes:"Adegan, contoh 33, 34, 72 atau 10-12",addDay:"Tambah hari",badSc:"Tidak ada di skenario: ",unsch:"Belum dijadwalkan",confirmNew:"Mulai proyek baru? Proyek saat ini di browser ini akan diganti. Gunakan Simpan proyek dulu jika ingin menyimpannya.",gap:"Nomor adegan yang hilang: ",dup:"Nomor adegan ganda: ",ok:"Penomoran adegan lengkap.",nohead:"Judul adegan tidak ditemukan. Apakah ini PDF skenario dengan teks yang bisa dipilih?",pg:"Hal."}
 };
 const $=id=>document.getElementById(id);
 let L="en",scenes=[],nPages=0,fileName="";
 const QUICK=["Dolly","Ronin","Jimmy Jib","Stagger","Handheld"],DEF_EQ=[...QUICK,"Slider","Zoom Lens","Rigging Mobil","Truss Jib","Cincraft"];
-function freshP(){return{title:"",dop:"",source:"",pages:0,unsorted:[],days:[],cal:{},rep:{info:{cam:"",card:"",day:"",date:"",ac:""},rows:[]},director:"",logo:"",equip:[...DEF_EQ]};}
+function freshP(){return{title:"",dop:"",source:"",pages:0,unsorted:[],days:[],cal:{},rep:{info:{cam:"",card:"",day:"",date:"",ac:"",model:"ARRI ALEXA 35"},rows:[],dirty:{},sent:{}},director:"",logo:"",equip:[...DEF_EQ]};}
 let P=freshP(),pend=null,tab="home",ctrlDay="";
-function fixEq(){resolveTimes(scenes);P.cal=P.cal||{};P.rep=P.rep||{info:{cam:"",card:"",day:"",date:"",ac:""},rows:[]};P.days=P.days||[];P.unsorted=P.unsorted||[];const st=new Set(DEF_EQ);scenes.forEach(x=>{x.notes=x.notes||"";x.equip=x.equip||[];x.equip.forEach(e=>st.add(e));});P.equip=[...st];}
+function fixEq(){resolveTimes(scenes);P.cal=P.cal||{};P.rep.info.model=P.rep.info.model||"ARRI ALEXA 35";P.rep.dirty=P.rep.dirty||{};P.rep.sent=P.rep.sent||{};P.rep.rows.forEach(r=>{if(!r.id)r.id="r"+Math.random().toString(36).slice(2,9);if(!r.date)r.date=P.rep.info.date||"";});P.rep=P.rep||{info:{cam:"",card:"",day:"",date:"",ac:"",model:"ARRI ALEXA 35"},rows:[],dirty:{},sent:{}};P.days=P.days||[];P.unsorted=P.unsorted||[];const st=new Set(DEF_EQ);scenes.forEach(x=>{x.notes=x.notes||"";x.equip=x.equip||[];x.equip.forEach(e=>st.add(e));});P.equip=[...st];}
 function menuState(){$("mSave").disabled=$("mUpd").disabled=!scenes.length;}
 function daysOf(no){return P.days.filter(d=>d.scenes.includes(no));}
 function dayName(d){return d.label+(d.date?" ("+d.date+")":"");}
@@ -396,12 +468,12 @@ function renderHome(){
   if(P.logo){const im=el("img");im.src=P.logo;im.alt="";hero.append(im);}
   const tx=el("div");tx.append(el("h2",null,P.title||P.source||"-"));
   if(P.dop)tx.append(el("p",null,"DOP: "+P.dop));if(P.director)tx.append(el("p",null,T[L].dir+": "+P.director));
-  hero.append(tx);h.append(hero);
+  hero.append(tx);const mo=MOTIF[curTheme().motif];if(mo){const m=document.createElement("span");m.className="motif";m.innerHTML=mo;hero.append(m);}h.append(hero);
   const used=new Set(scenes.flatMap(x=>x.equip)).size,locs=new Set(scenes.map(x=>x.place.toLowerCase())).size,bg=el("div","bigs");
   [["scenes","scr","tScenes",scenes.length],["ctrl","grid","tCtrl",scenes.length],["locs","loc","tLocs",locs],["eqs","eq","tEq",used],["tline","tl","tTl",Object.keys(P.cal).length],["rep","rp","tRep",P.rep.rows.length],["sched","cal","tSch",P.days.length]].forEach(([t,ic,k,n])=>{
     const b=el("button","big");b.append(icon(ic),el("b",null,T[L][k]),el("span",null,String(n)));b.onclick=()=>setTab(t);bg.append(b);
   });
-  h.append(bg);
+  h.append(bg,lookCard());
 }
 function renderCtrl(){
   const box=$("ctrl");box.replaceChildren();
@@ -558,81 +630,251 @@ function dayPanel(iso){
 const REPSET="cinebible:rep";
 function repSet(){try{return JSON.parse(localStorage.getItem(REPSET)||"{}");}catch(e){return{};}}
 function repSave(o){try{localStorage.setItem(REPSET,JSON.stringify(o));}catch(e){}}
-let rc={Scene:"",Shot:"1",Take:"1",Lens:"","Focal Length":"","T-Stop":"","ND Filter":"",Filter:"",ISO:"800",WB:"5600",FPS:"24",Notes:""},repMsg="";
+function repList(k,def){const st=repSet();return[...def,...((st.custom||{})[k]||[])];}
+function repCustom(k,v){const st=repSet();st.custom=st.custom||{};st.custom[k]=[...(st.custom[k]||[]),v];repSave(st);}
+let rc={Scene:"",Shot:"1",Take:"1",Lens:"","Focal Length":"",tb:"",tt:"","ND Filter":"",Filter:"",ISO:"800",wb:"5600",cc:"0",FPS:"24",Notes:"",desc:"",descAuto:true,Clip:"",clipAuto:true},repMsg="",repQ="",repDate="",editId=null;
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtDate(d){return d?new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"";}
-function dl(text,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function dlFile(text,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function repTouch(card){if(card)P.rep.dirty[card]=true;persist();}
+function blurbFor(no){const x=scenes.find(s=>s.no===String(no||"").trim().toUpperCase());return x?blurb(x.text):"";}
+function charsOf(x){return x.chars||(x.chars=castOf(x.text||""));}
+function finalize(t){t["T-Stop"]=fmtT(t.tb,t.tt);t.WB=fmtWB(t.wb,t.cc);}
+function selEl(opts,val,cb,blank){
+  const s=el("select");if(blank!==false){const o=el("option",null,"-");o.value="";s.append(o);}
+  opts.forEach(x=>{const o=el("option",null,Array.isArray(x)?x[1]:x);o.value=Array.isArray(x)?x[0]:x;s.append(o);});
+  if(val&&![...s.options].some(o=>o.value===val)){const o=el("option",null,val);o.value=val;s.append(o);}
+  s.value=val||"";s.onchange=()=>cb(s.value);return s;
+}
+function fld(label,child,cls){const w=el("div","fl"+(cls?" "+cls:""));w.append(el("span",null,label),child);return w;}
+function selAdd(key,def,val,cb,done){
+  const s=selEl(repList(key,def),val,v=>{
+    if(v==="__add"){const x=(prompt(T[L].addPrompt)||"").trim();if(x){repCustom(key,x);cb(x);}done();return;}
+    cb(v);
+  });
+  const o=el("option",null,T[L].addOpt);o.value="__add";s.append(o);return s;
+}
+function repHay(r){
+  const x=scenes.find(s=>s.no===String(r.Scene).toUpperCase());
+  return[r.Clip,r.Roll,r.Scene,"shot "+r.Shot,"take "+r.Take,r.Lens,r["Focal Length"],r["T-Stop"],r["ND Filter"],r.Filter,r.ISO,r.WB,r.FPS,r.Notes,r.desc,r.date,r.day&&"day "+r.day,x&&[x.heading,x.place,x.ie,x.tod,x.time,charsOf(x).join(" "),x.equip.join(" "),x.notes].join(" ")].filter(Boolean).join(" ").toLowerCase();
+}
+function searchRows(q){
+  const ql=q.toLowerCase();
+  if(ql.startsWith("scene:")){const n=ql.slice(6).trim().toUpperCase();return P.rep.rows.filter(r=>String(r.Scene).toUpperCase()===n);}
+  const terms=ql.split(/\s+/).filter(Boolean);
+  return P.rep.rows.filter(r=>{const h=repHay(r);return terms.every(t=>h.includes(t));});
+}
+function dayLab(d){
+  const rs=P.rep.rows.filter(r=>r.date===d),r=rs.find(x=>x.day),dn=r?r.day:(d===P.rep.info.date?P.rep.info.day:"");
+  return(dn?"Day "+dn+" - ":"")+d+" ("+rs.length+")";
+}
+function repFields(t,isNew,done){
+  const I=P.rep.info,cam=CAMS[I.model]||CAMS["Other camera"],w=el("div"),touch=()=>{if(!isNew)repTouch(t.Roll);};
+  const ch=k=>v=>{t[k]=v;touch();};
+  if(t.tb===undefined){const p=parseT(t["T-Stop"]);t.tb=p.tb;t.tt=p.tt;}
+  if(t.wb===undefined){const p=parseWB(t.WB);t.wb=p.wb;t.cc=p.cc;}
+  const so=scenes.map(x=>[x.no,x.no+"   "+x.ie+" "+x.place+" "+(x.tod||x.time)]);so.push(["__o",T[L].addOpt]);
+  const sc=selEl(so,t.Scene,v=>{
+    if(v==="__o"){const x=(prompt(T[L].otherScene)||"").trim().toUpperCase();if(x)t.Scene=x;}else t.Scene=v;
+    if(isNew&&rc.descAuto)rc.desc=blurbFor(t.Scene);else touch();
+    done();
+  });
+  const stp=k=>{
+    const g=el("div","stp"),i=el("input"),m=el("button",null,"\u2212"),p=el("button",null,"+");
+    i.value=t[k]||"";i.setAttribute("inputmode","numeric");i.oninput=()=>{t[k]=i.value;touch();};
+    const bump=d=>()=>{t[k]=String(Math.max(0,(parseInt(t[k],10)||0)+d));i.value=t[k];touch();};
+    m.onclick=bump(-1);p.onclick=bump(1);g.append(m,i,p);return g;
+  };
+  const big=el("div","kbig");big.append(fld(T[L].fScene,sc,"big"),fld(T[L].fShot,stp("Shot"),"big"),fld(T[L].fTake,stp("Take"),"big"));
+  const g=el("div","rg"),ci=el("input");ci.value=t.Clip||"";ci.oninput=()=>{t.Clip=ci.value;if(isNew)rc.clipAuto=false;else touch();};
+  g.append(fld(T[L].fClip,ci),fld(T[L].fLens,selAdd("lens",LENSES,t.Lens,ch("Lens"),done)),fld(T[L].fFocal,selAdd("focal",FOCALS,t["Focal Length"],ch("Focal Length"),done)));
+  const tw=el("div","pair");
+  tw.append(selEl(TST,t.tb,v=>{t.tb=v;t["T-Stop"]=fmtT(t.tb,t.tt);touch();}),selEl(TEN.map(n=>[n,"+"+n+"/10"]),t.tt,v=>{t.tt=v;t["T-Stop"]=fmtT(t.tb,t.tt);touch();}));
+  g.append(fld(T[L].fT,tw),fld(T[L].fND,selEl(cam.nd.map(x=>x==="Clear"?"Clear":["ND"+x,"ND "+x]),t["ND Filter"],ch("ND Filter"))),fld(T[L].fISO,selEl(ISOS,t.ISO,ch("ISO"),false)));
+  g.append(fld(T[L].fWB,selEl(WBS,t.wb,v=>{t.wb=v;t.WB=fmtWB(t.wb,t.cc);touch();},false)),fld(T[L].fCC,selEl(CCS.map(c=>[c,+c>0?"+"+c:c]),t.cc,v=>{t.cc=v;t.WB=fmtWB(t.wb,t.cc);touch();},false)),fld(T[L].fFPS,selEl(cam.fps,t.FPS,ch("FPS"),false)));
+  const fw=el("div","chips"),cur=(t.Filter||"").split(" + ").filter(Boolean);
+  repList("filters",FILTERS).forEach(f=>{
+    const c=el("button","chip"+(cur.includes(f)?" on":""),f);
+    c.onclick=()=>{const a=(t.Filter||"").split(" + ").filter(Boolean),k=a.indexOf(f);if(k>-1)a.splice(k,1);else a.push(f);t.Filter=a.join(" + ");touch();c.classList.toggle("on");};
+    fw.append(c);
+  });
+  const pl=el("button","chip","+");pl.onclick=()=>{const v=(prompt(T[L].addPrompt)||"").trim();if(v){repCustom("filters",v);t.Filter=(t.Filter?t.Filter+" + ":"")+v;touch();done();}};fw.append(pl);
+  const de=el("textarea");de.value=t.desc||"";de.oninput=()=>{t.desc=de.value;if(isNew)rc.descAuto=false;else persist();};
+  const rs=el("button","chip",T[L].resetDesc);rs.onclick=()=>{t.desc=blurbFor(t.Scene);if(isNew)rc.descAuto=true;else persist();done();};
+  const dw=el("div","fl");dw.append(el("span",null,T[L].fDesc),de,rs);
+  const nt=el("textarea");nt.value=t.Notes||"";nt.oninput=()=>{t.Notes=nt.value;touch();};
+  const nw=el("div","fl notes");nw.append(el("span",null,T[L].fNotes),nt);
+  w.append(big,g,fld(T[L].fFilt,fw),dw,nw);return w;
+}
+function rowCard(r,srch){
+  if(editId===r.id){
+    const d=el("div","card edit");d.append(repFields(r,false,renderReport));
+    const b=el("div","btns"),ok=el("button","btn",T[L].doneB),del=el("button","btn alt",T[L].delB);
+    ok.onclick=()=>{finalize(r);persist();editId=null;renderReport();};
+    del.onclick=()=>{if(confirm(T[L].delQ)){P.rep.rows=P.rep.rows.filter(x=>x!==r);repTouch(r.Roll);editId=null;renderReport();}};
+    b.append(ok,del);d.append(b);return d;
+  }
+  const d=el("div","card rowc"),t=el("div","sst");
+  [["SC",r.Scene],["SH",r.Shot],["TK",r.Take]].forEach(([k,v])=>t.append(el("span","k",k),el("b",null,v||"-")));
+  const inf=el("div","rinfo");
+  if(srch)inf.append(el("div","mut",dayLab(r.date)+" - "+r.Roll));
+  inf.append(el("div","rl1",[r.Clip,r.Lens,r["Focal Length"]&&r["Focal Length"]+"mm",r["T-Stop"],r["ND Filter"],r.Filter,r.ISO&&"ISO "+r.ISO,r.WB&&String(r.WB).replace(/^(\d+)/,"$1K"),r.FPS&&r.FPS+"fps"].filter(Boolean).join("  |  ")));
+  if(r.desc)inf.append(el("div","rdesc",r.desc));
+  if(r.Notes)inf.append(el("div","rnote",r.Notes));
+  const act=el("div","racts"),e=el("button","chip",T[L].editB);e.onclick=()=>{editId=r.id;renderReport();};
+  const si=scenes.findIndex(x=>x.no===String(r.Scene).toUpperCase());
+  if(si>=0){const g=el("button","chip",T[L].tScenes+" "+r.Scene);g.onclick=()=>go(si);act.append(g);}
+  act.append(e);d.append(t,inf,act);return d;
+}
 async function repSend(test){
-  const st=repSet(),R=P.rep,I=R.info;
+  const st=repSet(),R=P.rep,I=R.info,card=(I.card||"").trim();
   if(!st.url||!st.token){repMsg=T[L].noUrl;return renderReport();}
-  repMsg=T[L].sending;renderReport();
   try{
     if(test){
+      repMsg=T[L].sending;renderReport();
       const j=await(await fetch(st.url+(st.url.includes("?")?"&":"?")+"token="+encodeURIComponent(st.token))).json();
       repMsg=j.ok?T[L].connOk+j.tabs.join(", "):"Error: "+j.error;
     }else{
-      const pend=R.rows.filter(r=>!r.sent);if(!pend.length){repMsg="";return renderReport();}
-      const body={token:st.token,info:{day:I.day,tanggal:fmtDate(I.date),kamera:I.cam,assistant:I.ac},rows:pend.map(r=>{const o={};REPCOLS.forEach(c=>o[c]=r[c]);return o;})};
+      const rows=R.rows.filter(r=>r.Roll===card);
+      if(!card||!rows.length){repMsg=T[L].needCard;return renderReport();}
+      if(!confirm(T[L].confirmSend.replace("{card}",card).replace("{n}",rows.length)))return;
+      repMsg=T[L].sending;renderReport();
+      const body={token:st.token,action:"sync",card,info:{day:I.day,tanggal:fmtDate(I.date),kamera:I.cam,assistant:I.ac},rows:rows.map(r=>{const o={};REPCOLS.forEach(c=>o[c]=r[c]);return o;})};
       const j=await(await fetch(st.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})).json();
-      if(j.ok&&!(j.errors&&j.errors.length)){pend.forEach(r=>r.sent=true);persist();repMsg=T[L].sentOk;}
-      else repMsg="Error: "+(j.error||(j.errors||[]).join("; "));
+      if(j.ok){R.dirty[card]=false;R.sent[card]=new Date().toLocaleString();persist();repMsg=T[L].sentOk+(j.created?" "+T[L].createdTab:"");}
+      else repMsg="Error: "+j.error;
     }
   }catch(e){repMsg=T[L].offl;}
   renderReport();
 }
-function renderReport(){
-  const box=$("rep");box.replaceChildren();const R=P.rep,I=R.info,card=(I.card||"").trim(),mine=R.rows.filter(r=>r.Roll===card);
-  const hd=el("div","card");hd.append(el("h3",null,T[L].repHead));const g=el("div","rg");
-  [["fCam","cam"],["fCard","card"],["fDay","day"],["fDate","date","date"],["fAc","ac"]].forEach(([k,f,ty])=>{
-    const w=el("label","fl"),i=el("input");w.append(el("span",null,T[L][k]),i);if(ty)i.type=ty;i.value=I[f]||"";
-    i.onchange=()=>{I[f]=i.value;persist();renderReport();};g.append(w);
-  });
-  hd.append(g);box.append(hd);
-  const ef=el("div","card"),ge=el("div","rg"),ins={},ht=el("p","mut","");ef.append(el("h3",null,T[L].repEntry));
-  const hint=()=>{const x=scenes.find(y=>y.no===(rc.Scene||"").trim().toUpperCase());ht.textContent=x?x.ie+" "+x.place+" - "+(x.tod||x.time):"";};
-  const lenses=[...new Set(R.rows.map(r=>r.Lens).filter(Boolean))];
-  const OPT={Scene:scenes.map(x=>[x.no,x.ie+" "+x.place+" "+(x.tod||x.time)]),Lens:lenses.map(x=>[x]),"T-Stop":["T1.4","T2","T2.8","T4","T5.6"].map(x=>[x]),"ND Filter":["ND0.3","ND0.6","ND0.9","ND1.2"].map(x=>[x]),ISO:["400","800","1600","3200"].map(x=>[x]),WB:["3200","4300","5600"].map(x=>[x]),FPS:["24","25","30","48","60"].map(x=>[x])};
-  ["Clip","Scene","Shot","Take","Lens","Focal Length","T-Stop","ND Filter","Filter","ISO","WB","FPS","Notes"].forEach(key=>{
-    const w=el("label","fl"),i=el("input");w.append(el("span",null,key),i);
-    i.value=key==="Clip"?clipName(card||"X000",mine.length+1):(rc[key]||"");
-    if(OPT[key]){const id="dl"+key.replace(/\W/g,""),d=el("datalist");d.id=id;i.setAttribute("list",id);OPT[key].forEach(o=>{const op=el("option");op.value=o[0];op.textContent=o[1]||"";d.append(op);});w.append(d);}
-    if(key!=="Clip")i.oninput=()=>{rc[key]=i.value;if(key==="Scene")hint();};
-    ins[key]=i;ge.append(w);
-  });
-  const add=mode=>{
-    if(!card){repMsg=T[L].needCard;return renderReport();}
-    const r={};REPCOLS.forEach(c=>{r[c]=c==="Clip"?ins.Clip.value.trim():c==="Roll"?card:(rc[c]||"");});r.sent=false;R.rows.push(r);
-    if(mode==="take")rc.Take=String((parseInt(rc.Take,10)||0)+1);
-    if(mode==="shot"){rc.Shot=String((parseInt(rc.Shot,10)||0)+1);rc.Take="1";}
-    rc.Notes="";repMsg="";persist();renderReport();
-  };
-  const bt=el("div","btns"),b1=el("button","btn",T[L].btnAdd),b2=el("button","btn alt",T[L].btnTake),b3=el("button","btn alt",T[L].btnShot);
-  b1.onclick=()=>add("");b2.onclick=()=>add("take");b3.onclick=()=>add("shot");bt.append(b1,b2,b3);ef.append(ge,ht,bt);box.append(ef);hint();
-  const lt=el("div","card");lt.append(el("h3",null,T[L].repRows+" ("+mine.length+")"));
-  mine.slice().reverse().forEach(r=>{
-    const d=el("div","rr"+(r.sent?" ok":"")),b=el("button","chip",r.Clip);
-    b.onclick=()=>{["Scene","Shot","Take","Lens","Focal Length","T-Stop","ND Filter","Filter","ISO","WB","FPS"].forEach(c=>{rc[c]=r[c];});renderReport();};
-    const x=el("button","chip","x");x.onclick=()=>{R.rows=R.rows.filter(y=>y!==r);persist();renderReport();};
-    d.append(b,el("span",null,[r.Scene&&"Sc "+r.Scene,"S"+r.Shot+"/T"+r.Take,r.Lens,r["Focal Length"]&&r["Focal Length"]+"mm",r["T-Stop"],r["ND Filter"],r.Filter].filter(Boolean).join("   ")),el("small",null,r.sent?T[L].sentL:T[L].queued),x);lt.append(d);
-  });
-  box.append(lt);
-  const sc=el("div","card"),st=repSet(),gu=el("div","frm"),ui=el("input"),ti=el("input");sc.append(el("h3",null,T[L].repSync));
-  ui.placeholder=T[L].urlL;ti.placeholder=T[L].tokL;ti.type="password";ui.value=st.url||"";ti.value=st.token||"";
-  ui.onchange=ti.onchange=()=>repSave({url:ui.value.trim(),token:ti.value.trim()});gu.append(ui,ti);sc.append(gu);
-  const pend=R.rows.filter(r=>!r.sent).length,sb=el("div","btns"),t1=el("button","btn alt",T[L].btnTest),t2=el("button","btn",T[L].btnSend+(pend?" ("+pend+")":"")),t3=el("button","btn alt",T[L].btnCsv);
-  t1.onclick=()=>repSend(true);t2.onclick=()=>repSend(false);t3.onclick=()=>dl(toCSV(R.rows.filter(r=>!card||r.Roll===card)),(card||"report")+".csv","text/csv");
-  sb.append(t1,t2,t3);sc.append(sb,el("p","mut",repMsg||(pend?pend+" "+T[L].pendL:"")));box.append(sc);
+function addClip(mode){
+  const R=P.rep,I=R.info,card=(I.card||"").trim();
+  if(!card){repMsg=T[L].needCard;return renderReport();}
+  if(!rc.Scene){repMsg=T[L].needScene;return renderReport();}
+  const r={...rc};delete r.descAuto;delete r.clipAuto;
+  r.Roll=card;r.date=I.date;r.day=I.day;r.model=I.model;r.id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);finalize(r);
+  R.rows.push(r);
+  if(mode==="take")rc.Take=String((parseInt(rc.Take,10)||0)+1);
+  if(mode==="shot"){rc.Shot=String((parseInt(rc.Shot,10)||0)+1);rc.Take="1";}
+  rc.Notes="";rc.clipAuto=true;if(rc.descAuto)rc.desc=blurbFor(rc.Scene);
+  repMsg="";repTouch(card);renderReport(true);
 }
+function renderReport(scrollNew){
+  const box=$("rep");box.replaceChildren();const R=P.rep,I=R.info;
+  if(!P.rep.cur)P.rep.cur=rc;rc=P.rep.cur;
+  if(!I.date)I.date=todayISO();
+  const card=(I.card||"").trim();
+  const hd=el("div","rhead"),a=el("div","card"),b=el("div","card");
+  const inp=(k,ty)=>{const i=el("input");if(ty)i.type=ty;i.value=I[k]||"";i.onchange=()=>{I[k]=i.value;persist();renderReport();};return i;};
+  a.append(el("h3",null,T[L].bubDay));const ga=el("div","rg");
+  ga.append(fld(T[L].fDay,inp("day"),"dayf"),fld(T[L].fDate,inp("date","date")),fld(T[L].fAc,inp("ac")));a.append(ga);
+  b.append(el("h3",null,T[L].bubCam));const gb=el("div","rg");
+  gb.append(fld(T[L].fModel,selEl(Object.keys(CAMS),I.model,v=>{
+    I.model=v;const c=CAMS[v]||CAMS["Other camera"];
+    if(!c.nd.map(x=>x==="Clear"?x:"ND"+x).includes(rc["ND Filter"]))rc["ND Filter"]="";
+    if(!c.fps.includes(rc.FPS))rc.FPS="24";persist();renderReport();
+  },false)),fld(T[L].fLetter,inp("cam")));
+  const cards=[...new Set([card,...R.rows.map(r=>r.Roll)].filter(Boolean))];
+  gb.append(fld(T[L].fCardSel,selEl([...cards,["__n",T[L].newCard]],card,v=>{
+    if(v==="__n"){const n=nextCard(card||cards[cards.length-1]||"")||(prompt(T[L].cardPrompt)||"").trim().toUpperCase();if(n){I.card=n;rc.clipAuto=true;}}
+    else{I.card=v;rc.clipAuto=true;}
+    persist();renderReport();
+  })));b.append(gb);hd.append(a,b);box.append(hd);
+  const dates=[...new Set([I.date,...R.rows.map(r=>r.date)].filter(Boolean))].sort(),vd=dates.includes(repDate)?repDate:I.date,k=dates.indexOf(vd);
+  const nav=el("div","card rnav"),pv=el("button","btn alt","\u25C0"),nx=el("button","btn alt","\u25B6"),td=el("button","btn alt",T[L].todayB);
+  pv.disabled=k<=0;nx.disabled=k>=dates.length-1;
+  pv.onclick=()=>{repDate=dates[k-1];renderReport();};nx.onclick=()=>{repDate=dates[k+1];renderReport();};td.onclick=()=>{repDate=I.date;repQ="";renderReport();};
+  const dsel=selEl(dates.map(d=>[d,dayLab(d)]),vd,v=>{repDate=v;repQ="";renderReport();},false);
+  const q=el("input");q.type="search";q.placeholder=T[L].searchPh;q.value=repQ;q.onchange=()=>{repQ=q.value.trim();renderReport();};
+  nav.append(pv,dsel,nx,td,q);box.append(nav);
+  const rows=repQ?searchRows(repQ):R.rows.filter(r=>r.date===vd),groups=new Map();
+  rows.forEach(r=>{const key=repQ?r.date:r.Roll;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});
+  [...groups.entries()].forEach(([key,rs])=>{
+    box.append(el("h3","gh",repQ?dayLab(key):T[L].cardL+" "+key+" ("+rs.length+")"));
+    rs.forEach(r=>box.append(rowCard(r,!!repQ)));
+  });
+  if(!rows.length)box.append(el("p","mut",repQ?T[L].noRes:T[L].noClips));
+  if(!repQ&&vd===I.date){
+    const mine0=R.rows.filter(r=>r.Roll===card);
+    if(rc.clipAuto)rc.Clip=clipName(card||"X000",mine0.length+1);
+    const nc=el("div","card newclip");nc.append(el("h3",null,T[L].newClip+" - "+(card||"?")),repFields(rc,true,renderReport));
+    const bt=el("div","btns"),b1=el("button","btn",T[L].btnAdd),b2=el("button","btn alt",T[L].btnTake),b3=el("button","btn alt",T[L].btnShot);
+    b1.onclick=()=>addClip("");b2.onclick=()=>addClip("take");b3.onclick=()=>addClip("shot");bt.append(b1,b2,b3);nc.append(bt);box.append(nc);
+    if(scrollNew&&nc.scrollIntoView)nc.scrollIntoView({block:"center"});
+  }
+  const sc=el("div","card"),st=repSet(),gu=el("div","frm"),ui=el("input"),ti=el("input"),mine=R.rows.filter(r=>r.Roll===card);
+  sc.append(el("h3",null,T[L].repSync+(card?" - "+card:"")));
+  ui.placeholder=T[L].urlL;ti.placeholder=T[L].tokL;ti.type="password";ui.value=st.url||"";ti.value=st.token||"";
+  ui.onchange=ti.onchange=()=>{const s0=repSet();s0.url=ui.value.trim();s0.token=ti.value.trim();repSave(s0);};
+  gu.append(ui,ti);sc.append(gu);
+  const sb=el("div","btns"),t1=el("button","btn alt",T[L].btnTest),t2=el("button","btn",T[L].btnSendCard+" ("+mine.length+")"),t3=el("button","btn alt",T[L].btnCsvCard);
+  t1.onclick=()=>repSend(true);t2.onclick=()=>repSend(false);t3.onclick=()=>dlFile(toCSV(mine),(card||"report")+".csv","text/csv");
+  sb.append(t1,t2,t3);sc.append(sb);
+  const stt=repMsg||(card?(R.dirty[card]?T[L].notSent:(R.sent[card]?T[L].inSync+" "+T[L].lastSent+R.sent[card]:"")):"");
+  sc.append(el("p",R.dirty[card]&&!repMsg?"bad":"mut",stt));box.append(sc);
+}
+const MOTIF={petal:'<svg viewBox="0 0 100 100" fill="currentColor"><g transform="translate(50 50)"><ellipse cx="0" cy="-23" rx="12" ry="21"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(72)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(144)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(216)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(288)"/></g></svg>'};
+const THEMES={
+ amber:{name:"LeeDev Amber",mood:"Cinematic slate",why:"The default look: warm amber on dark slate, like a film slate.",motif:""},
+ sakura:{
+  name:"SAKURA - Sumi and Blossom",match:/sakura/i,mood:"Quiet, dignified, remembering",motif:"petal",
+  why:"The script is a serious historical drama about women's testimony from 1942 to 2000. The look stays quiet and respectful: sumi-ink darks, washi-paper lights, one muted blossom tone as the only accent, serif titles, and softened location colours. No bright pink, no decoration beyond a single petal.",
+  font:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Iowan Old Style","Palatino Linotype",Georgia,serif',
+  tile:[24,33],hues:[345,8,22,34,44,160,195,215,235,262,290],
+  dark:{"--bg":"#0f0e10","--bg2":"#1d1618","--panel":"#1a191c","--panel2":"#242228","--ink":"#efe9e2","--mute":"#a39b94","--line":"#34303a","--acc":"#d8a0a6","--acc2":"#f0c6ca","--onacc":"#2a1115","--accbg":"rgba(216,160,166,.14)","--warn":"#e8b98a","--warnbg":"rgba(232,185,138,.12)","--ok":"#9fc8b0","--okbg":"rgba(159,200,176,.12)","--shadow":"0 8px 24px rgba(0,0,0,.45)","--dayBg":"rgba(226,196,150,.2)","--dayFg":"#e6c996","--nightBg":"rgba(150,160,215,.2)","--nightFg":"#aab4e6"},
+  light:{"--bg":"#f2ece3","--bg2":"#e8dfd2","--panel":"#fbf8f2","--panel2":"#f3ece1","--ink":"#201a1c","--mute":"#6e6560","--line":"#dbd0c1","--acc":"#94404f","--acc2":"#b25a69","--onacc":"#ffffff","--accbg":"rgba(148,64,79,.12)","--warn":"#8a5a2a","--warnbg":"#f6e8d6","--ok":"#2f6b52","--okbg":"#e1efe7","--shadow":"0 8px 22px rgba(70,45,40,.14)","--dayBg":"rgba(150,110,40,.16)","--dayFg":"#7a5418","--nightBg":"rgba(60,70,150,.14)","--nightFg":"#34439e"}
+ }
+};
+function curTheme(){return P.themeKey==="custom"&&P.themeCustom?P.themeCustom:(THEMES[P.themeKey]||THEMES.amber);}
+function autoTheme(){
+  if(P.themeKey)return;
+  const k=Object.keys(THEMES).find(x=>THEMES[x].match&&THEMES[x].match.test((P.title||"")+" "+(P.source||"")));
+  P.themeKey=k||"amber";persist();
+}
+function themeCss(th){
+  if(!th||!th.dark||!th.light)return"";
+  const ok=v=>/^[#a-zA-Z0-9(),.%\s\-]+$/.test(String(v));
+  const vars=m=>Object.entries(m).filter(([k,v])=>/^--[a-zA-Z0-9]+$/.test(k)&&ok(v)).map(([k,v])=>k+":"+v).join(";");
+  const f=th.font&&/^[A-Za-z0-9 ",'\-]+$/.test(th.font)?"--fh:"+th.font+";":"";
+  return":root{"+f+vars(th.dark)+"}:root[data-theme=light]{"+vars(th.light)+"}";
+}
+function applyTheme(th){
+  let st=document.getElementById("themeCss");if(!st){st=document.createElement("style");st.id="themeCss";document.head.append(st);}
+  st.textContent=themeCss(th);
+  const t=th&&th.tile&&th.tile.length===2&&th.tile.every(n=>typeof n==="number"&&n>=0&&n<=100)?th.tile:[40,36];
+  TS=t[0];TL=t[1];HUES=th&&Array.isArray(th.hues)&&th.hues.length&&th.hues.every(n=>typeof n==="number")?th.hues:null;
+}
+function themeFromText(txt){
+  try{const o=JSON.parse(txt);if(o&&typeof o.name==="string"&&o.name.length<=60&&o.dark&&o.light&&themeCss(o)){delete o.match;if(!MOTIF[o.motif])o.motif="";return o;}}catch(e){}
+  return null;
+}
+function lookCard(){
+  const c=el("div","card look"),th=curTheme();c.append(el("h3",null,T[L].look),el("p",null,th.name+" - "+th.mood));
+  if(th.why)c.append(el("p","mut",th.why));
+  const keys=Object.keys(THEMES).concat(P.themeCustom?["custom"]:[]);
+  c.append(selEl(keys.map(k=>[k,k==="custom"?P.themeCustom.name:THEMES[k].name]),P.themeKey||"amber",v=>{P.themeKey=v;persist();applyTheme(curTheme());renderHome();},false));
+  const bt=el("div","btns"),imp=el("button","btn alt",T[L].themeImp),ex=el("button","btn alt",T[L].themeExp),box=el("div");
+  ex.onclick=()=>dlFile(JSON.stringify(th,null,1),"theme.json","application/json");
+  imp.onclick=()=>{
+    box.replaceChildren();const ta=el("textarea");ta.placeholder=T[L].themePh;const ap=el("button","btn",T[L].themeAp),msg=el("p","bad","");
+    ap.onclick=()=>{const o=themeFromText(ta.value);if(!o){msg.textContent=T[L].themeBad;return;}P.themeCustom=o;P.themeKey="custom";persist();applyTheme(o);renderHome();};
+    box.append(ta,ap,msg);
+  };
+  bt.append(imp,ex);c.append(bt,box);return c;
+}
+
 function newProject(){
   if(scenes.length&&!confirm(T[L].confirmNew))return;
   try{localStorage.removeItem("cinebible:p");}catch(e){}
-  scenes=[];sel=null;P=freshP();pend=null;nPages=0;
+  scenes=[];sel=null;P=freshP();pend=null;nPages=0;applyTheme(THEMES.amber);
   ["tabs","sum","warn","bar","pn","main","locs","eqs","sched"].forEach(i=>$(i).style.display="none");
   $("drop").style.display="block";$("status").textContent="";menuState();$("file").click();
 }
 function persist(){try{localStorage.setItem("cinebible:p",JSON.stringify({P,scenes}));}catch(e){}}
-function colour(t){let h=0;for(const c of t.toLowerCase())h=(h*31+c.charCodeAt(0))%360;return"hsl("+h+",40%,36%)";}
+let TS=40,TL=36,HUES=null;
+function colour(t){let h=0;for(const c of t.toLowerCase())h=(h*31+c.charCodeAt(0))%360;if(HUES)h=HUES[h%HUES.length];return"hsl("+h+","+TS+"%,"+TL+"%)";}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-function ready(){fixEq();$("drop").style.display="none";$("tabs").style.display="flex";$("ttl").value=P.title;$("dop").value=P.dop;$("dir").value=P.director||"";renderSummary();renderList();emptyView();renderUn();menuState();setTab("home");}
+function ready(){fixEq();autoTheme();applyTheme(curTheme());$("drop").style.display="none";$("tabs").style.display="flex";$("ttl").value=P.title;$("dop").value=P.dop;$("dir").value=P.director||"";renderSummary();renderList();emptyView();renderUn();menuState();setTab("home");}
 function renderUn(){const u=$("un");u.replaceChildren();if(!P.unsorted.length)return;u.append(el("h3",null,T[L].unsorted));P.unsorted.forEach(x=>u.append(el("div",null,x)));}
 function sortNotes(){
   const r=parseNotes($("pt").value,scenes,P.equip);pend=r;const v=$("pv");v.replaceChildren();
@@ -702,8 +944,9 @@ function show(i){
   pv.onclick=()=>{sel=i-1;show(sel);renderList();};nx.onclick=()=>{sel=i+1;show(sel);renderList();};nav.append(pv,nx);
   const ico=el("div","ico");
   [["home","home"],["grid","ctrl"]].forEach(([ic,t])=>{const b=el("button");b.title=T[L][t==="home"?"tHome":"tCtrl"];b.setAttribute("aria-label",b.title);b.append(icon(ic));b.onclick=()=>setTab(t);ico.append(b);});
+  const nrep=P.rep.rows.filter(r=>r.Scene===s.no).length,rbtn=el("button","btn alt",T[L].repOpen+" ("+nrep+")");rbtn.style.marginTop="14px";rbtn.onclick=()=>{repQ="scene:"+s.no;setTab("rep");};
   const eqs=el("div","eqsel",s.equip.length?s.equip.join(", "):"-");
-  side.append(ico,tile,el("h3",null,T[L].equip),eqs,el("p","mut",T[L].tapAdd),chips,inp,dl,el("h3",null,T[L].notes),nt,nav);
+  side.append(ico,tile,el("h3",null,T[L].equip),eqs,el("p","mut",T[L].tapAdd),chips,inp,dl,el("h3",null,T[L].notes),nt,rbtn,nav);
   const scr=el("pre","scr");scr.textContent=s.heading+"\n\n"+s.text;
   pg.append(scr,side);v.append(pg);
 }
@@ -728,7 +971,7 @@ async function load(file){
     }
     scenes=extractScenes(pages);P.source=fileName;P.pages=nPages;
     let old={};try{old=JSON.parse(localStorage.getItem("cinebible:p")||"{}");}catch(e){}
-    if(old.P){P={...P,title:old.P.title||"",dop:old.P.dop||"",days:old.P.days||[],cal:old.P.cal||{},rep:old.P.rep||P.rep,director:old.P.director||"",logo:old.P.logo||"",unsorted:old.P.unsorted||[]};}
+    if(old.P){P={...P,title:old.P.title||"",dop:old.P.dop||"",days:old.P.days||[],cal:old.P.cal||{},rep:old.P.rep||P.rep,themeKey:old.P.themeKey||"",themeCustom:old.P.themeCustom||null,director:old.P.director||"",logo:old.P.logo||"",unsorted:old.P.unsorted||[]};}
     let kept=0;scenes.forEach(s=>{const o=(old.scenes||[]).find(x=>x.no===s.no&&x.place.toLowerCase()===s.place.toLowerCase());s.notes=o?o.notes:"";s.equip=o?o.equip:[];if(o&&(o.notes||o.equip.length))kept++;});
     $("status").textContent=kept?T[L].kept+kept:"";
     if(!scenes.length){const w=$("warn");w.style.display="block";w.className="";w.textContent=T[L].nohead;$("sum").style.display="none";$("main").style.display="none";return;}
