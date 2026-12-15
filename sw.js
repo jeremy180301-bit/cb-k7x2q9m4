@@ -1,5 +1,5 @@
 // Cinematography Bible - offline cache (LeeDev). Change V when you upload a new version.
-const V = "cinebible-v0.9.0";
+const V = "cinebible-v0.9.1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
