@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CineBible"><meta name="theme-color" content="#0f1115">
-<title>Cinematography Bible v0.9.3</title>
+<title>Cinematography Bible v0.9.4</title>
 <style>
 :root{--bg:#0f1115;--bg2:#1a1e28;--panel:#1b1f29;--panel2:#242a37;--ink:#eef0f4;--mute:#9aa3b2;--line:#2d3443;--acc:#f0b84a;--acc2:#ffd27a;--onacc:#1a1405;--accbg:rgba(240,184,74,.14);--warn:#ffcf70;--warnbg:rgba(240,184,74,.12);--ok:#7fd6a8;--okbg:rgba(127,214,168,.12);--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
 :root[data-theme=light]{--bg:#f4f0e7;--bg2:#ebe5d6;--panel:#fffdf8;--panel2:#f6f1e5;--ink:#1d2027;--mute:#666b78;--line:#ddd5c3;--acc:#b06a12;--acc2:#d98f22;--onacc:#fff;--accbg:rgba(176,106,18,.12);--warn:#8a5200;--warnbg:#fbefd5;--ok:#1f6b49;--okbg:#e2f1e9;--shadow:0 8px 22px rgba(60,50,30,.13);--dayFg:#8a5200;--nightFg:#34439e;color-scheme:light}
@@ -141,6 +141,11 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:12px;border-to
 .rhead>.card,.rg>*,.fl{min-width:0}
 @media (max-width:1100px){.rhead{grid-template-columns:minmax(0,1fr)}}
 .cardrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;grid-column:1/-1}
+.fl input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+.fl.datef{overflow:hidden}
+.rg.rgday{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1.25fr)}
+@media (max-width:720px){.rg.rgday{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rg.rgday>.fl:last-child{grid-column:1/-1}}
 .cardhint{grid-column:1/-1;font-size:12px;color:var(--mute);margin:0}
 .rhead .card{margin-bottom:12px}
 .fl select,.pair select{max-width:100%;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px;width:100%}
@@ -197,7 +202,7 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:12px;border-to
   <section class="col"><div id="view"></div></section>
 </main>
 <section id="home" class="tab"></section><section id="ctrl" class="tab"></section><section id="locs" class="tab"></section><section id="eqs" class="tab"></section><section id="tline" class="tab"></section><section id="rep" class="tab"></section><section id="sched" class="tab"></section>
-<footer>Cinematography Bible v0.9.3 &nbsp;|&nbsp; Developed by LeeDev &nbsp;|&nbsp; &copy; 2026 LeeDev. All rights reserved.</footer>
+<footer>Cinematography Bible v0.9.4 &nbsp;|&nbsp; Developed by LeeDev &nbsp;|&nbsp; &copy; 2026 LeeDev. All rights reserved.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 //CORE-START
@@ -419,7 +424,7 @@ function fmtT(b,t){return b?"T"+b+(t&&t!=="0"?" "+t+"/10":""):"";}
 function parseT(s){const m=String(s||"").trim().match(/^T?\s*(\d+(?:\.\d+)?)(?:\s+(\d)\s*\/\s*10)?$/i);return m?{tb:m[1],tt:m[2]||""}:{tb:"",tt:""};}
 function fmtWB(w,c){return w?String(w)+(c&&c!=="0"?" "+(+c>0?"+":"")+c+" CC":""):"";}
 function parseWB(s){const m=String(s||"").trim().match(/^(\d{3,5})\s*K?(?:\s+([+-]?\d+)\s*CC)?$/i);return m?{wb:m[1],cc:m[2]?String(parseInt(m[2],10)):"0"}:{wb:"",cc:"0"};}
-function normCard(c){const t=String(c||"").trim().toUpperCase().replace(/\s+/g,"");const m=t.match(/^([A-Z])0*(\d+)$/);return m?m[1]+m[2].padStart(3,"0"):t;}
+function normCard(c){return String(c||"").trim().toUpperCase().replace(/\s+/g,"");}
 function nextCard(c){const m=String(c||"").trim().match(/^([A-Za-z]+)(\d+)$/);return m?m[1].toUpperCase()+String(+m[2]+1).padStart(m[2].length,"0"):"";}
 function castOf(text){
   const out=[];
@@ -445,15 +450,15 @@ function blurb(text){
 }
 //CORE-END
 const T={
- en:{title:"Cinematography Bible",sub:"Version 0.9.3",drvSave:"Backup to Drive",drvOpen:"Restore from Drive",drvUrl:"Paste the Google script web app address (the same one used for the camera report):",drvTok:"Paste your secret token:",drvOk:"Backed up \"{n}\" to your Google Drive ({kb} KB). The previous backup is kept as a spare.",drvNone:"No backups found in your Drive folder yet.",drvPick:"Which backup? Type its number:",drvRep:"This replaces the project on this device with \"{n}\" from Drive. Continue?",drvErr:"Drive error: ",cardManual:"Or type card / roll",cardHint:"Tab name format: letter + 3 digits, e.g. A001. A0001 is saved as A001.",tabMissing:"The sheet has no tab named {card}. Create a new tab {card} with the same layout as your template?",sentN:"Sent {n} clips to tab {card}.",mismatch:"The sheet only confirmed {w} of {n} clips. Please check the tab.",pick:"Choose script PDF",drop:"or drop the file here",read:"Reading page",scenes:"scenes",pages:"script pages",places:"locations",filter:"Filter by number, location or time",none:"Select a scene to read it.",save:"Save project",paste:"Paste notes from other departments",hint:"One note per line, like: SCENE 4: Jimmy Jib",sortBtn:"Sort notes",apply:"Apply",openP:"Open project",ttl:"Film title",dop:"DOP name",equip:"Equipment for this scene",addEq:"Add equipment, press Enter",notes:"Notes",prev:"Previous",next:"Next",unsorted:"Unsorted notes",kept:"Notes kept for scenes: ",mNew:"New project",mUpd:"Update script draft",tScenes:"Scenes",tLocs:"Locations",tEq:"Equipment",tSch:"Schedule",noEq:"No equipment added to any scene yet.",unused:"Not used yet: ",schHint:"Upload your shooting schedule as a PDF, check what the app found, then add it. You can also add days by hand.",tHome:"Home",tCtrl:"Control scene",dir:"Director",logo:"Choose logo",allSc:"All scenes",upSch:"Upload shooting schedule (PDF)",reading:"Reading the schedule...",noSch:"No days or scenes recognised in this PDF. Send it to the team and the reader will be adapted.",review:"Check what was found, fix anything wrong, then add:",addDays:"Add to schedule",startH:"Start with your script",startP:"Load the script PDF. The app splits it into scenes and builds your Bible. Everything stays on this device.",theme:"Light / Dark",tapAdd:"Tap to add or remove",tRep:"Camera report",repHead:"Report header",fCam:"Camera letter",fCard:"Card / roll (like Z001)",fDay:"Shooting day",fDate:"Date",fAc:"Camera assistant",repEntry:"New clip",repRows:"Clips on this card",sentL:"sent",queued:"waiting",repSync:"Google Sheet",urlL:"Script web app URL",tokL:"Secret token",btnTest:"Test connection",btnSend:"Send to Google Sheet",btnCsv:"Download CSV",needCard:"Fill in the card / roll first.",sending:"Sending...",sentOk:"Sent. The rows are in the sheet.",offl:"Could not reach the sheet. Everything is saved on this device. Press Send again when you have internet.",connOk:"Connected. Tabs: ",btnAdd:"Add clip",btnTake:"Add + next take",btnShot:"Add + next shot",pendL:"waiting to send",noUrl:"Paste the script URL and the token first.",bubDay:"Day",bubCam:"Camera and card",fModel:"Camera",fLetter:"Letter",fCardSel:"Card / roll",newCard:"+ New card",cardPrompt:"Card / roll name (like Z001):",fScene:"SCENE",fShot:"SHOT",fTake:"TAKE",fClip:"Clip",fLens:"Lens",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (external)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Scene description (stays on this iPad)",fNotes:"Notes (goes to the sheet)",resetDesc:"Reset from script",addOpt:"+ Add...",addPrompt:"Type the new option:",otherScene:"Type the scene or test name:",needScene:"Choose the scene first.",editB:"Edit",doneB:"Done",delB:"Delete",delQ:"Delete this clip?",todayB:"Today",searchPh:"Search scene, location, character, equipment, lens, note...",noRes:"Nothing found.",noClips:"No clips for this day yet.",cardL:"Card",newClip:"New clip",confirmSend:"Replace the table in tab {card} of the Google Sheet with these {n} clips?",inSync:"All changes are in the sheet.",notSent:"Changes not sent yet.",lastSent:"Last sent: ",btnSendCard:"Send whole card",btnCsvCard:"Download CSV (this card)",createdTab:"A new tab was created.",look:"Look of this project",themeImp:"Import theme",themeExp:"Export theme",themeAp:"Apply",themePh:"Paste theme JSON here",themeBad:"That theme could not be read.",repOpen:"Camera report",tTl:"Timeline",tlHint:"Upload your production timeline (calendar PDF). The app reads each date, shows it as a calendar and marks the shooting days. When a day's scenes are ready, open the day and add them.",upTl:"Upload production timeline (PDF)",noTl:"No calendar found in this PDF. Send it to the team and the reader will be adapted.",tlDays:"days with events",tlShoot:"shooting days found",yearL:"Year of the first month",setName:"Set or location",suggest:"Suggest scenes from location",saveDay:"Save day",addTl:"Add to timeline",dayName:"Day name",dayScenes:"Scenes, like 33, 34, 72 or 10-12",addDay:"Add day",badSc:"Not in the script: ",unsch:"Not scheduled yet",confirmNew:"Start a new project? The current project in this browser will be replaced. Use Save project first if you want to keep it.",gap:"Missing scene numbers: ",dup:"Repeated scene numbers: ",ok:"Scene numbering is continuous.",nohead:"No scene headings found. Is this a screenplay PDF with selectable text?",pg:"Page"},
- id:{title:"Cinematography Bible",sub:"Versi 0.9.3",drvSave:"Cadangkan ke Drive",drvOpen:"Pulihkan dari Drive",drvUrl:"Tempel alamat web app Google script (yang sama dengan laporan kamera):",drvTok:"Tempel token rahasia Anda:",drvOk:"\"{n}\" dicadangkan ke Google Drive Anda ({kb} KB). Cadangan sebelumnya disimpan sebagai cadangan kedua.",drvNone:"Belum ada cadangan di folder Drive Anda.",drvPick:"Cadangan yang mana? Ketik nomornya:",drvRep:"Ini menggantikan proyek di perangkat ini dengan \"{n}\" dari Drive. Lanjutkan?",drvErr:"Kesalahan Drive: ",cardManual:"Atau ketik card / roll",cardHint:"Format nama tab: huruf + 3 angka, mis. A001. A0001 disimpan sebagai A001.",tabMissing:"Sheet tidak punya tab bernama {card}. Buat tab {card} baru dengan layout yang sama seperti template?",sentN:"{n} klip terkirim ke tab {card}.",mismatch:"Sheet hanya mengonfirmasi {w} dari {n} klip. Mohon cek tab-nya.",pick:"Pilih PDF skenario",drop:"atau tarik filenya ke sini",read:"Membaca halaman",scenes:"adegan",pages:"halaman skenario",places:"lokasi",filter:"Cari nomor, lokasi atau waktu",none:"Pilih adegan untuk membacanya.",save:"Simpan proyek",paste:"Tempel catatan dari departemen lain",hint:"Satu catatan per baris, contoh: SCENE 4: Jimmy Jib",sortBtn:"Urutkan catatan",apply:"Terapkan",openP:"Buka proyek",ttl:"Judul film",dop:"Nama DOP",equip:"Peralatan untuk adegan ini",addEq:"Tambah peralatan, tekan Enter",notes:"Catatan",prev:"Sebelumnya",next:"Berikutnya",unsorted:"Catatan belum terurut",kept:"Catatan dipertahankan untuk adegan: ",mNew:"Proyek baru",mUpd:"Perbarui draf skenario",tScenes:"Adegan",tLocs:"Lokasi",tEq:"Peralatan",tSch:"Jadwal",noEq:"Belum ada peralatan di adegan mana pun.",unused:"Belum dipakai: ",schHint:"Unggah jadwal syuting sebagai PDF, periksa hasil bacaan aplikasi, lalu tambahkan. Kamu juga bisa menambah hari secara manual.",tHome:"Beranda",tCtrl:"Control scene",dir:"Sutradara",logo:"Pilih logo",allSc:"Semua adegan",upSch:"Unggah jadwal syuting (PDF)",reading:"Membaca jadwal...",noSch:"Tidak ada hari atau adegan yang dikenali di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",review:"Periksa hasilnya, perbaiki jika salah, lalu tambahkan:",addDays:"Tambahkan ke jadwal",startH:"Mulai dari skenario",startP:"Muat PDF skenario. Aplikasi memecahnya menjadi adegan dan menyusun Bible-mu. Semua tetap di perangkat ini.",theme:"Terang / Gelap",tapAdd:"Ketuk untuk menambah atau menghapus",tRep:"Camera report",repHead:"Kepala laporan",fCam:"Huruf kamera",fCard:"Kartu / roll (contoh Z001)",fDay:"Hari syuting",fDate:"Tanggal",fAc:"Camera assistant",repEntry:"Klip baru",repRows:"Klip di kartu ini",sentL:"terkirim",queued:"menunggu",repSync:"Google Sheet",urlL:"URL web app script",tokL:"Token rahasia",btnTest:"Tes koneksi",btnSend:"Kirim ke Google Sheet",btnCsv:"Unduh CSV",needCard:"Isi kartu / roll dulu.",sending:"Mengirim...",sentOk:"Terkirim. Barisnya sudah ada di sheet.",offl:"Sheet tidak terjangkau. Semua tersimpan di perangkat ini. Tekan Kirim lagi saat ada internet.",connOk:"Terhubung. Tab: ",btnAdd:"Tambah klip",btnTake:"Tambah + take berikutnya",btnShot:"Tambah + shot berikutnya",pendL:"menunggu dikirim",noUrl:"Tempel URL script dan token dulu.",bubDay:"Hari",bubCam:"Kamera dan kartu",fModel:"Kamera",fLetter:"Huruf",fCardSel:"Kartu / roll",newCard:"+ Kartu baru",cardPrompt:"Nama kartu / roll (contoh Z001):",fScene:"ADEGAN",fShot:"SHOT",fTake:"TAKE",fClip:"Klip",fLens:"Lensa",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (eksternal)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Deskripsi adegan (hanya di iPad ini)",fNotes:"Catatan (masuk ke sheet)",resetDesc:"Ambil ulang dari skenario",addOpt:"+ Tambah...",addPrompt:"Ketik opsi baru:",otherScene:"Ketik nama adegan atau tes:",needScene:"Pilih adegan dulu.",editB:"Ubah",doneB:"Selesai",delB:"Hapus",delQ:"Hapus klip ini?",todayB:"Hari ini",searchPh:"Cari adegan, lokasi, karakter, peralatan, lensa, catatan...",noRes:"Tidak ditemukan.",noClips:"Belum ada klip untuk hari ini.",cardL:"Kartu",newClip:"Klip baru",confirmSend:"Ganti tabel di tab {card} Google Sheet dengan {n} klip ini?",inSync:"Semua perubahan sudah di sheet.",notSent:"Perubahan belum terkirim.",lastSent:"Terakhir dikirim: ",btnSendCard:"Kirim satu kartu penuh",btnCsvCard:"Unduh CSV (kartu ini)",createdTab:"Tab baru dibuat.",look:"Tampilan proyek ini",themeImp:"Impor tema",themeExp:"Ekspor tema",themeAp:"Terapkan",themePh:"Tempel JSON tema di sini",themeBad:"Tema tidak bisa dibaca.",repOpen:"Camera report",tTl:"Linimasa",tlHint:"Unggah linimasa produksi (PDF kalender). Aplikasi membaca setiap tanggal, menampilkannya sebagai kalender dan menandai hari syuting. Saat adegan sebuah hari sudah siap, buka harinya dan tambahkan.",upTl:"Unggah linimasa produksi (PDF)",noTl:"Tidak ada kalender di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",tlDays:"hari berisi kegiatan",tlShoot:"hari syuting ditemukan",yearL:"Tahun bulan pertama",setName:"Set atau lokasi",suggest:"Sarankan adegan dari lokasi",saveDay:"Simpan hari",addTl:"Tambahkan ke linimasa",dayName:"Nama hari",dayScenes:"Adegan, contoh 33, 34, 72 atau 10-12",addDay:"Tambah hari",badSc:"Tidak ada di skenario: ",unsch:"Belum dijadwalkan",confirmNew:"Mulai proyek baru? Proyek saat ini di browser ini akan diganti. Gunakan Simpan proyek dulu jika ingin menyimpannya.",gap:"Nomor adegan yang hilang: ",dup:"Nomor adegan ganda: ",ok:"Penomoran adegan lengkap.",nohead:"Judul adegan tidak ditemukan. Apakah ini PDF skenario dengan teks yang bisa dipilih?",pg:"Hal."}
+ en:{title:"Cinematography Bible",sub:"Version 0.9.4",drvSave:"Backup to Drive",drvOpen:"Restore from Drive",drvUrl:"Paste the Google script web app address (the same one used for the camera report):",drvTok:"Paste your secret token:",drvOk:"Backed up \"{n}\" to your Google Drive ({kb} KB). The previous backup is kept as a spare.",drvNone:"No backups found in your Drive folder yet.",drvPick:"Which backup? Type its number:",drvRep:"This replaces the project on this device with \"{n}\" from Drive. Continue?",drvErr:"Drive error: ",cardManual:"Or type card / roll",cardHint:"Card names stay exactly as you type them. New card counts up from the last one (A0001 to A0002).",undoB:"Undo",redoB:"Redo",undone:"Undone.",redone:"Redone.",confirmDay:"Send ALL cards of {day} to the Google Sheet? Each tab is replaced with what is in the app: {list}",tabsMissing:"These tabs are not in the sheet yet: {list}. Create them with the same layout as your template?",sentDay:"Sent: ",clipsW:"clips",cardsW:"cards",oldScript:"Your Google script is the old version. Paste the new camera-report-bridge.gs and deploy a new version.",tabMissing:"The sheet has no tab named {card}. Create a new tab {card} with the same layout as your template?",sentN:"Sent {n} clips to tab {card}.",mismatch:"The sheet only confirmed {w} of {n} clips. Please check the tab.",pick:"Choose script PDF",drop:"or drop the file here",read:"Reading page",scenes:"scenes",pages:"script pages",places:"locations",filter:"Filter by number, location or time",none:"Select a scene to read it.",save:"Save project",paste:"Paste notes from other departments",hint:"One note per line, like: SCENE 4: Jimmy Jib",sortBtn:"Sort notes",apply:"Apply",openP:"Open project",ttl:"Film title",dop:"DOP name",equip:"Equipment for this scene",addEq:"Add equipment, press Enter",notes:"Notes",prev:"Previous",next:"Next",unsorted:"Unsorted notes",kept:"Notes kept for scenes: ",mNew:"New project",mUpd:"Update script draft",tScenes:"Scenes",tLocs:"Locations",tEq:"Equipment",tSch:"Schedule",noEq:"No equipment added to any scene yet.",unused:"Not used yet: ",schHint:"Upload your shooting schedule as a PDF, check what the app found, then add it. You can also add days by hand.",tHome:"Home",tCtrl:"Control scene",dir:"Director",logo:"Choose logo",allSc:"All scenes",upSch:"Upload shooting schedule (PDF)",reading:"Reading the schedule...",noSch:"No days or scenes recognised in this PDF. Send it to the team and the reader will be adapted.",review:"Check what was found, fix anything wrong, then add:",addDays:"Add to schedule",startH:"Start with your script",startP:"Load the script PDF. The app splits it into scenes and builds your Bible. Everything stays on this device.",theme:"Light / Dark",tapAdd:"Tap to add or remove",tRep:"Camera report",repHead:"Report header",fCam:"Camera letter",fCard:"Card / roll (like Z001)",fDay:"Shooting day",fDate:"Date",fAc:"Camera assistant",repEntry:"New clip",repRows:"Clips on this card",sentL:"sent",queued:"waiting",repSync:"Google Sheet",urlL:"Script web app URL",tokL:"Secret token",btnTest:"Test connection",btnSend:"Send to Google Sheet",btnCsv:"Download CSV",needCard:"Fill in the card / roll first.",sending:"Sending...",sentOk:"Sent. The rows are in the sheet.",offl:"Could not reach the sheet. Everything is saved on this device. Press Send again when you have internet.",connOk:"Connected. Tabs: ",btnAdd:"Add clip",btnTake:"Add + next take",btnShot:"Add + next shot",pendL:"waiting to send",noUrl:"Paste the script URL and the token first.",bubDay:"Day",bubCam:"Camera and card",fModel:"Camera",fLetter:"Letter",fCardSel:"Card / roll",newCard:"+ New card",cardPrompt:"Card / roll name (like Z001):",fScene:"SCENE",fShot:"SHOT",fTake:"TAKE",fClip:"Clip",fLens:"Lens",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (external)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Scene description (stays on this iPad)",fNotes:"Notes (goes to the sheet)",resetDesc:"Reset from script",addOpt:"+ Add...",addPrompt:"Type the new option:",otherScene:"Type the scene or test name:",needScene:"Choose the scene first.",editB:"Edit",doneB:"Done",delB:"Delete",delQ:"Delete this clip?",todayB:"Today",searchPh:"Search scene, location, character, equipment, lens, note...",noRes:"Nothing found.",noClips:"No clips for this day yet.",cardL:"Card",newClip:"New clip",confirmSend:"Replace the table in tab {card} of the Google Sheet with these {n} clips?",inSync:"All changes are in the sheet.",notSent:"Changes not sent yet.",lastSent:"Last sent: ",btnSendCard:"Send whole day",btnCsvCard:"Download CSV (whole day)",createdTab:"A new tab was created.",look:"Look of this project",themeImp:"Import theme",themeExp:"Export theme",themeAp:"Apply",themePh:"Paste theme JSON here",themeBad:"That theme could not be read.",repOpen:"Camera report",tTl:"Timeline",tlHint:"Upload your production timeline (calendar PDF). The app reads each date, shows it as a calendar and marks the shooting days. When a day's scenes are ready, open the day and add them.",upTl:"Upload production timeline (PDF)",noTl:"No calendar found in this PDF. Send it to the team and the reader will be adapted.",tlDays:"days with events",tlShoot:"shooting days found",yearL:"Year of the first month",setName:"Set or location",suggest:"Suggest scenes from location",saveDay:"Save day",addTl:"Add to timeline",dayName:"Day name",dayScenes:"Scenes, like 33, 34, 72 or 10-12",addDay:"Add day",badSc:"Not in the script: ",unsch:"Not scheduled yet",confirmNew:"Start a new project? The current project in this browser will be replaced. Use Save project first if you want to keep it.",gap:"Missing scene numbers: ",dup:"Repeated scene numbers: ",ok:"Scene numbering is continuous.",nohead:"No scene headings found. Is this a screenplay PDF with selectable text?",pg:"Page"},
+ id:{title:"Cinematography Bible",sub:"Versi 0.9.4",drvSave:"Cadangkan ke Drive",drvOpen:"Pulihkan dari Drive",drvUrl:"Tempel alamat web app Google script (yang sama dengan laporan kamera):",drvTok:"Tempel token rahasia Anda:",drvOk:"\"{n}\" dicadangkan ke Google Drive Anda ({kb} KB). Cadangan sebelumnya disimpan sebagai cadangan kedua.",drvNone:"Belum ada cadangan di folder Drive Anda.",drvPick:"Cadangan yang mana? Ketik nomornya:",drvRep:"Ini menggantikan proyek di perangkat ini dengan \"{n}\" dari Drive. Lanjutkan?",drvErr:"Kesalahan Drive: ",cardManual:"Atau ketik card / roll",cardHint:"Nama kartu persis seperti yang Anda ketik. Kartu baru naik dari yang terakhir (A0001 ke A0002).",undoB:"Urungkan",redoB:"Ulangi",undone:"Dibatalkan.",redone:"Diulang.",confirmDay:"Kirim SEMUA kartu {day} ke Google Sheet? Tiap tab diganti dengan isi aplikasi: {list}",tabsMissing:"Tab ini belum ada di sheet: {list}. Buat dengan layout yang sama seperti template?",sentDay:"Terkirim: ",clipsW:"klip",cardsW:"kartu",oldScript:"Google script Anda versi lama. Tempel camera-report-bridge.gs yang baru lalu deploy versi baru.",tabMissing:"Sheet tidak punya tab bernama {card}. Buat tab {card} baru dengan layout yang sama seperti template?",sentN:"{n} klip terkirim ke tab {card}.",mismatch:"Sheet hanya mengonfirmasi {w} dari {n} klip. Mohon cek tab-nya.",pick:"Pilih PDF skenario",drop:"atau tarik filenya ke sini",read:"Membaca halaman",scenes:"adegan",pages:"halaman skenario",places:"lokasi",filter:"Cari nomor, lokasi atau waktu",none:"Pilih adegan untuk membacanya.",save:"Simpan proyek",paste:"Tempel catatan dari departemen lain",hint:"Satu catatan per baris, contoh: SCENE 4: Jimmy Jib",sortBtn:"Urutkan catatan",apply:"Terapkan",openP:"Buka proyek",ttl:"Judul film",dop:"Nama DOP",equip:"Peralatan untuk adegan ini",addEq:"Tambah peralatan, tekan Enter",notes:"Catatan",prev:"Sebelumnya",next:"Berikutnya",unsorted:"Catatan belum terurut",kept:"Catatan dipertahankan untuk adegan: ",mNew:"Proyek baru",mUpd:"Perbarui draf skenario",tScenes:"Adegan",tLocs:"Lokasi",tEq:"Peralatan",tSch:"Jadwal",noEq:"Belum ada peralatan di adegan mana pun.",unused:"Belum dipakai: ",schHint:"Unggah jadwal syuting sebagai PDF, periksa hasil bacaan aplikasi, lalu tambahkan. Kamu juga bisa menambah hari secara manual.",tHome:"Beranda",tCtrl:"Control scene",dir:"Sutradara",logo:"Pilih logo",allSc:"Semua adegan",upSch:"Unggah jadwal syuting (PDF)",reading:"Membaca jadwal...",noSch:"Tidak ada hari atau adegan yang dikenali di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",review:"Periksa hasilnya, perbaiki jika salah, lalu tambahkan:",addDays:"Tambahkan ke jadwal",startH:"Mulai dari skenario",startP:"Muat PDF skenario. Aplikasi memecahnya menjadi adegan dan menyusun Bible-mu. Semua tetap di perangkat ini.",theme:"Terang / Gelap",tapAdd:"Ketuk untuk menambah atau menghapus",tRep:"Camera report",repHead:"Kepala laporan",fCam:"Huruf kamera",fCard:"Kartu / roll (contoh Z001)",fDay:"Hari syuting",fDate:"Tanggal",fAc:"Camera assistant",repEntry:"Klip baru",repRows:"Klip di kartu ini",sentL:"terkirim",queued:"menunggu",repSync:"Google Sheet",urlL:"URL web app script",tokL:"Token rahasia",btnTest:"Tes koneksi",btnSend:"Kirim ke Google Sheet",btnCsv:"Unduh CSV",needCard:"Isi kartu / roll dulu.",sending:"Mengirim...",sentOk:"Terkirim. Barisnya sudah ada di sheet.",offl:"Sheet tidak terjangkau. Semua tersimpan di perangkat ini. Tekan Kirim lagi saat ada internet.",connOk:"Terhubung. Tab: ",btnAdd:"Tambah klip",btnTake:"Tambah + take berikutnya",btnShot:"Tambah + shot berikutnya",pendL:"menunggu dikirim",noUrl:"Tempel URL script dan token dulu.",bubDay:"Hari",bubCam:"Kamera dan kartu",fModel:"Kamera",fLetter:"Huruf",fCardSel:"Kartu / roll",newCard:"+ Kartu baru",cardPrompt:"Nama kartu / roll (contoh Z001):",fScene:"ADEGAN",fShot:"SHOT",fTake:"TAKE",fClip:"Klip",fLens:"Lensa",fFocal:"Focal length (mm)",fT:"T-stop",fND:"ND (internal)",fFilt:"Filter (eksternal)",fISO:"ISO",fWB:"WB (K)",fCC:"CC",fFPS:"FPS",fDesc:"Deskripsi adegan (hanya di iPad ini)",fNotes:"Catatan (masuk ke sheet)",resetDesc:"Ambil ulang dari skenario",addOpt:"+ Tambah...",addPrompt:"Ketik opsi baru:",otherScene:"Ketik nama adegan atau tes:",needScene:"Pilih adegan dulu.",editB:"Ubah",doneB:"Selesai",delB:"Hapus",delQ:"Hapus klip ini?",todayB:"Hari ini",searchPh:"Cari adegan, lokasi, karakter, peralatan, lensa, catatan...",noRes:"Tidak ditemukan.",noClips:"Belum ada klip untuk hari ini.",cardL:"Kartu",newClip:"Klip baru",confirmSend:"Ganti tabel di tab {card} Google Sheet dengan {n} klip ini?",inSync:"Semua perubahan sudah di sheet.",notSent:"Perubahan belum terkirim.",lastSent:"Terakhir dikirim: ",btnSendCard:"Kirim satu hari penuh",btnCsvCard:"Unduh CSV (satu hari penuh)",createdTab:"Tab baru dibuat.",look:"Tampilan proyek ini",themeImp:"Impor tema",themeExp:"Ekspor tema",themeAp:"Terapkan",themePh:"Tempel JSON tema di sini",themeBad:"Tema tidak bisa dibaca.",repOpen:"Camera report",tTl:"Linimasa",tlHint:"Unggah linimasa produksi (PDF kalender). Aplikasi membaca setiap tanggal, menampilkannya sebagai kalender dan menandai hari syuting. Saat adegan sebuah hari sudah siap, buka harinya dan tambahkan.",upTl:"Unggah linimasa produksi (PDF)",noTl:"Tidak ada kalender di PDF ini. Kirim ke tim agar pembacanya disesuaikan.",tlDays:"hari berisi kegiatan",tlShoot:"hari syuting ditemukan",yearL:"Tahun bulan pertama",setName:"Set atau lokasi",suggest:"Sarankan adegan dari lokasi",saveDay:"Simpan hari",addTl:"Tambahkan ke linimasa",dayName:"Nama hari",dayScenes:"Adegan, contoh 33, 34, 72 atau 10-12",addDay:"Tambah hari",badSc:"Tidak ada di skenario: ",unsch:"Belum dijadwalkan",confirmNew:"Mulai proyek baru? Proyek saat ini di browser ini akan diganti. Gunakan Simpan proyek dulu jika ingin menyimpannya.",gap:"Nomor adegan yang hilang: ",dup:"Nomor adegan ganda: ",ok:"Penomoran adegan lengkap.",nohead:"Judul adegan tidak ditemukan. Apakah ini PDF skenario dengan teks yang bisa dipilih?",pg:"Hal."}
 };
 const $=id=>document.getElementById(id);
 let L="en",scenes=[],nPages=0,fileName="";
 const QUICK=["Dolly","Ronin","Jimmy Jib","Stagger","Handheld"],DEF_EQ=[...QUICK,"Slider","Zoom Lens","Rigging Mobil","Truss Jib","Cincraft"];
 function freshP(){return{title:"",dop:"",source:"",pages:0,unsorted:[],days:[],cal:{},rep:{info:{cam:"",card:"",day:"",date:"",ac:"",model:"ARRI ALEXA 35"},rows:[],dirty:{},sent:{}},director:"",logo:"",equip:[...DEF_EQ]};}
 let P=freshP(),pend=null,tab="home",ctrlDay="";
-function fixEq(){if(P.rep){P.rep.info.card=normCard(P.rep.info.card);(P.rep.rows||[]).forEach(r=>{if(r.Roll)r.Roll=normCard(r.Roll);});}resolveTimes(scenes);P.cal=P.cal||{};P.rep.info.model=P.rep.info.model||"ARRI ALEXA 35";P.rep.dirty=P.rep.dirty||{};P.rep.sent=P.rep.sent||{};P.rep.rows.forEach(r=>{if(!r.id)r.id="r"+Math.random().toString(36).slice(2,9);if(!r.date)r.date=P.rep.info.date||"";});P.rep=P.rep||{info:{cam:"",card:"",day:"",date:"",ac:"",model:"ARRI ALEXA 35"},rows:[],dirty:{},sent:{}};P.days=P.days||[];P.unsorted=P.unsorted||[];const st=new Set(DEF_EQ);scenes.forEach(x=>{x.notes=x.notes||"";x.equip=x.equip||[];x.equip.forEach(e=>st.add(e));});P.equip=[...st];}
+function fixEq(){resolveTimes(scenes);P.cal=P.cal||{};P.rep.info.model=P.rep.info.model||"ARRI ALEXA 35";P.rep.dirty=P.rep.dirty||{};P.rep.sent=P.rep.sent||{};P.rep.rows.forEach(r=>{if(!r.id)r.id="r"+Math.random().toString(36).slice(2,9);if(!r.date)r.date=P.rep.info.date||"";});P.rep=P.rep||{info:{cam:"",card:"",day:"",date:"",ac:"",model:"ARRI ALEXA 35"},rows:[],dirty:{},sent:{}};P.days=P.days||[];P.unsorted=P.unsorted||[];const st=new Set(DEF_EQ);scenes.forEach(x=>{x.notes=x.notes||"";x.equip=x.equip||[];x.equip.forEach(e=>st.add(e));});P.equip=[...st];}
 function menuState(){$("mSave").disabled=$("mUpd").disabled=$("mDrvS").disabled=!scenes.length;}
 function daysOf(no){return P.days.filter(d=>d.scenes.includes(no));}
 function dayName(d){return d.label+(d.date?" ("+d.date+")":"");}
@@ -641,7 +646,18 @@ let rc={Scene:"",Shot:"1",Take:"1",Lens:"","Focal Length":"",tb:"",tt:"","ND Fil
 function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtDate(d){return d?new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"";}
 function dlFile(text,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
-function repTouch(card){if(card)P.rep.dirty[card]=true;persist();}
+let hist=[],hpos=-1;
+function histState(){return JSON.stringify({rows:P.rep.rows,info:P.rep.info});}
+function histPush(){const st=histState();if(hist[hpos]===st)return;hist=hist.slice(0,hpos+1);hist.push(st);if(hist.length>80)hist.shift();hpos=hist.length-1;}
+function histGo(d){
+  const i=hpos+d;if(i<0||i>=hist.length)return;
+  const cur=JSON.parse(hist[hpos]),nxt=JSON.parse(hist[i]);
+  const cards=new Set([...cur.rows,...nxt.rows].map(r=>r.Roll).filter(Boolean));
+  cards.forEach(c=>{const a=JSON.stringify(cur.rows.filter(r=>r.Roll===c)),b=JSON.stringify(nxt.rows.filter(r=>r.Roll===c));if(a!==b)P.rep.dirty[c]=true;});
+  P.rep.rows=nxt.rows;P.rep.info=nxt.info;hpos=i;editId=null;rc.clipAuto=true;
+  repMsg=d<0?T[L].undone:T[L].redone;persist();renderReport();
+}
+function repTouch(card){if(card)P.rep.dirty[card]=true;persist();histPush();}
 function blurbFor(no){const x=scenes.find(s=>s.no===String(no||"").trim().toUpperCase());return x?blurb(x.text):"";}
 function charsOf(x){return x.chars||(x.chars=castOf(x.text||""));}
 function finalize(t){t["T-Stop"]=fmtT(t.tb,t.tt);t.WB=fmtWB(t.wb,t.cc);}
@@ -715,7 +731,7 @@ function rowCard(r,srch){
   if(editId===r.id){
     const d=el("div","card edit");d.append(repFields(r,false,renderReport));
     const b=el("div","btns"),ok=el("button","btn",T[L].doneB),del=el("button","btn alt",T[L].delB);
-    ok.onclick=()=>{finalize(r);persist();editId=null;renderReport();};
+    ok.onclick=()=>{finalize(r);persist();histPush();editId=null;renderReport();};
     del.onclick=()=>{if(confirm(T[L].delQ)){P.rep.rows=P.rep.rows.filter(x=>x!==r);repTouch(r.Roll);editId=null;renderReport();}};
     b.append(ok,del);d.append(b);return d;
   }
@@ -731,41 +747,75 @@ function rowCard(r,srch){
   if(si>=0){const g=el("button","chip",T[L].tScenes+" "+r.Scene);g.onclick=()=>go(si);act.append(g);}
   act.append(e);d.append(t,inf,act);return d;
 }
-async function repSend(test){
-  const st=repSet(),R=P.rep,I=R.info,card=(I.card||"").trim();
+async function repSend(){
+  const st=repSet();
   if(!st.url||!st.token){repMsg=T[L].noUrl;return renderReport();}
   try{
-    if(test){
-      repMsg=T[L].sending;renderReport();
-      const j=await(await fetch(st.url+(st.url.includes("?")?"&":"?")+"token="+encodeURIComponent(st.token))).json();
-      repMsg=j.ok?T[L].connOk+j.tabs.join(", "):"Error: "+j.error;
-    }else{
-      const rows=R.rows.filter(r=>r.Roll===card);
-      if(!card||!rows.length){repMsg=T[L].needCard;return renderReport();}
-      if(!confirm(T[L].confirmSend.replace("{card}",card).replace("{n}",rows.length)))return;
-      repMsg=T[L].sending;renderReport();
-      const tj=await(await fetch(st.url+(st.url.includes("?")?"&":"?")+"token="+encodeURIComponent(st.token))).json();
-      if(!tj.ok){repMsg="Error: "+tj.error;return renderReport();}
-      let create=false;
-      if(!tj.tabs.includes(card)){
-        if(!confirm(T[L].tabMissing.split("{card}").join(card))){repMsg="";return renderReport();}
-        create=true;
-      }
-      const body={token:st.token,action:"sync",card,createTab:create,info:{day:I.day,tanggal:fmtDate(I.date),kamera:I.cam,assistant:I.ac},rows:rows.map(r=>{const o={};REPCOLS.forEach(c=>o[c]=r[c]);return o;})};
-      const j=await(await fetch(st.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})).json();
-      if(j.ok&&j.written===rows.length){R.dirty[card]=false;R.sent[card]=new Date().toLocaleString();persist();repMsg=T[L].sentN.replace("{n}",rows.length).replace("{card}",card)+(j.created?" "+T[L].createdTab:"");}
-      else if(j.ok)repMsg=T[L].mismatch.replace("{w}",j.written==null?0:j.written).replace("{n}",rows.length);
-      else repMsg="Error: "+j.error;
+    repMsg=T[L].sending;renderReport();
+    const j=await(await fetch(st.url+(st.url.includes("?")?"&":"?")+"token="+encodeURIComponent(st.token))).json();
+    repMsg=j.ok?T[L].connOk+j.tabs.join(", "):"Error: "+j.error;
+  }catch(e){repMsg=T[L].offl;}
+  renderReport();
+}
+function dayCards(vd){return[...new Set(P.rep.rows.filter(r=>r.date===vd).map(r=>r.Roll).filter(Boolean))];}
+function dayInfo(card,vd){const I=P.rep.info,rs=P.rep.rows.filter(r=>r.Roll===card),f=rs.find(r=>r.date===vd)||rs[0]||{};return{day:f.day||I.day,tanggal:fmtDate(f.date||vd),kamera:f.cam||I.cam,assistant:f.ac||I.ac};}
+async function repSendDay(vd){
+  const st=repSet(),R=P.rep,cards=dayCards(vd);
+  if(!st.url||!st.token){repMsg=T[L].noUrl;return renderReport();}
+  if(!cards.length){repMsg=T[L].noClips;return renderReport();}
+  const per=cards.map(c=>({card:c,rows:R.rows.filter(r=>r.Roll===c)}));
+  if(!confirm(T[L].confirmDay.replace("{day}",dayLab(vd)).replace("{list}",per.map(x=>x.card+" ("+x.rows.length+")").join(", "))))return;
+  try{
+    repMsg=T[L].sending;renderReport();
+    const tj=await(await fetch(st.url+(st.url.includes("?")?"&":"?")+"token="+encodeURIComponent(st.token))).json();
+    if(!tj.ok){repMsg="Error: "+tj.error;return renderReport();}
+    const miss=cards.filter(c=>!tj.tabs.includes(c));
+    if(miss.length&&!confirm(T[L].tabsMissing.replace("{list}",miss.join(", ")))){repMsg="";return renderReport();}
+    const body={token:st.token,action:"syncMany",cards:per.map(x=>({card:x.card,createTab:miss.includes(x.card),info:dayInfo(x.card,vd),rows:x.rows.map(r=>{const o={};REPCOLS.forEach(c=>o[c]=r[c]);return o;})}))};
+    const j=await(await fetch(st.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})).json();
+    if(!j.ok)repMsg="Error: "+j.error;
+    else if(!j.results)repMsg=T[L].oldScript;
+    else{
+      const msgs=[];
+      j.results.forEach(x=>{
+        const n=(per.find(p=>p.card===x.card)||{rows:[]}).rows.length;
+        if(x.ok&&x.written===n){R.dirty[x.card]=false;R.sent[x.card]=new Date().toLocaleString();msgs.push(x.card+": "+n+(x.created?" ("+T[L].createdTab+")":""));}
+        else msgs.push(x.card+": "+(x.error||T[L].mismatch.replace("{w}",x.written==null?0:x.written).replace("{n}",n)));
+      });
+      persist();repMsg=T[L].sentDay+msgs.join(" | ");
     }
   }catch(e){repMsg=T[L].offl;}
   renderReport();
+}
+const CSVL={en:{t:"CAMERA REPORT",prod:"Production",dir:"Director",dop:"DOP",ca:"Camera assistant",cam:"Camera",day:"Shooting day",date:"Date",cards:"Cards",clips:"Total clips",scn:"Scenes shot",lens:"Lenses used",fl:"Focal lengths (mm)",ts:"T-stops",nd:"ND filters",fil:"External filters",iso:"ISO",wb:"WB (K)",fps:"FPS",exp:"Exported",app:"Made with",card:"CARD",ofc:"clips",of1:"clip",loc:"Location",desc:"Scene description",notes:"Notes",total:"TOTAL"},
+ id:{t:"LAPORAN KAMERA",prod:"Produksi",dir:"Sutradara",dop:"DOP",ca:"Asisten kamera",cam:"Kamera",day:"Hari syuting",date:"Tanggal",cards:"Kartu",clips:"Total klip",scn:"Adegan diambil",lens:"Lensa dipakai",fl:"Focal length (mm)",ts:"T-stop",nd:"Filter ND",fil:"Filter eksternal",iso:"ISO",wb:"WB (K)",fps:"FPS",exp:"Diekspor",app:"Dibuat dengan",card:"KARTU",ofc:"klip",of1:"klip",loc:"Lokasi",desc:"Deskripsi adegan",notes:"Catatan",total:"TOTAL"}};
+function dayCSV(vd){
+  const R=P.rep,I=R.info,c=CSVL[L]||CSVL.en,cl=n=>n+" "+(n===1?c.of1:c.ofc),q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',line=a=>a.map(q).join(","),out=[];
+  const cards=dayCards(vd),byCard=cards.map(k=>({k,rows:R.rows.filter(r=>r.Roll===k&&r.date===vd)})),rows=byCard.flatMap(x=>x.rows);
+  const f=rows[0]||{},uq=k=>[...new Set(rows.map(r=>r[k]).filter(x=>x!==""&&x!=null))].join(", ");
+  const longDate=vd?new Date(vd+"T00:00:00").toLocaleDateString(L==="id"?"id-ID":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+  const model=f.model||I.model,letter=f.cam||I.cam;
+  out.push(line([(P.title||c.prod).toUpperCase(),"","",c.t]));out.push(line([]));
+  [[c.prod,P.title,c.day,f.day||I.day],[c.dir,P.director,c.date,longDate],[c.dop,P.dop,c.ca,f.ac||I.ac],[c.cam,model+(letter?" - "+letter:""),c.cards,cards.join(", ")],[c.clips,rows.length,c.scn,uq("Scene")]].forEach(([a,b,d,e])=>out.push(line([a,b,"",d,e])));
+  out.push(line([]));
+  [[c.lens,uq("Lens"),c.fl,uq("Focal Length")],[c.ts,uq("T-Stop"),c.nd,uq("ND Filter")],[c.fil,uq("Filter"),c.iso,uq("ISO")],[c.wb,uq("WB"),c.fps,uq("FPS")]].forEach(([a,b,d,e])=>out.push(line([a,b,"",d,e])));
+  out.push(line([]));out.push(line([c.exp,new Date().toLocaleString(),"",c.app,"Cinematography Bible v0.9.4 - Developed by LeeDev"]));out.push(line([]));
+  const hd=["#","Clip","Scene",c.loc,"Shot","Take","Lens","Focal (mm)","T-Stop","ND","Filter","ISO","WB","FPS",c.notes,c.desc];
+  byCard.forEach(x=>{
+    out.push(line([c.card+" "+x.k,"",cl(x.rows.length)]));out.push(line(hd));
+    x.rows.forEach((r,i)=>{const sc=scenes.find(z=>z.no===String(r.Scene).toUpperCase());
+      out.push(line([i+1,r.Clip,r.Scene,sc?[sc.ie,sc.place,sc.tod].filter(Boolean).join(" - "):"",r.Shot,r.Take,r.Lens,r["Focal Length"],r["T-Stop"],r["ND Filter"],r.Filter,r.ISO,r.WB,r.FPS,r.Notes,r.desc]));});
+    out.push(line([]));
+  });
+  out.push(line([c.total,cl(rows.length)]));
+  return"\ufeff"+out.join("\r\n");
 }
 function addClip(mode){
   const R=P.rep,I=R.info,card=(I.card||"").trim();
   if(!card){repMsg=T[L].needCard;return renderReport();}
   if(!rc.Scene){repMsg=T[L].needScene;return renderReport();}
   const r={...rc};delete r.descAuto;delete r.clipAuto;
-  r.Roll=card;r.date=I.date;r.day=I.day;r.model=I.model;r.id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);finalize(r);
+  r.Roll=card;r.date=I.date;r.day=I.day;r.model=I.model;r.cam=I.cam;r.ac=I.ac;r.id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);finalize(r);
   R.rows.push(r);
   if(mode==="take")rc.Take=String((parseInt(rc.Take,10)||0)+1);
   if(mode==="shot"){rc.Shot=String((parseInt(rc.Shot,10)||0)+1);rc.Take="1";}
@@ -773,22 +823,23 @@ function addClip(mode){
   repMsg="";repTouch(card);renderReport(true);
 }
 function renderReport(scrollNew){
+  if(!hist.length)histPush();
   const box=$("rep");box.replaceChildren();const R=P.rep,I=R.info;
   if(!P.rep.cur)P.rep.cur=rc;rc=P.rep.cur;
   if(!I.date)I.date=todayISO();
   const card=(I.card||"").trim();
   const hd=el("div","rhead"),a=el("div","card"),b=el("div","card");
-  const inp=(k,ty)=>{const i=el("input");if(ty)i.type=ty;i.value=I[k]||"";i.onchange=()=>{I[k]=i.value;persist();renderReport();};return i;};
-  a.append(el("h3",null,T[L].bubDay));const ga=el("div","rg");
-  ga.append(fld(T[L].fDay,inp("day"),"dayf"),fld(T[L].fDate,inp("date","date")),fld(T[L].fAc,inp("ac")));a.append(ga);
+  const inp=(k,ty)=>{const i=el("input");if(ty)i.type=ty;i.value=I[k]||"";i.onchange=()=>{I[k]=i.value;persist();histPush();renderReport();};return i;};
+  a.append(el("h3",null,T[L].bubDay));const ga=el("div","rg rgday");
+  ga.append(fld(T[L].fDay,inp("day"),"dayf"),fld(T[L].fDate,inp("date","date"),"datef"),fld(T[L].fAc,inp("ac")));a.append(ga);
   b.append(el("h3",null,T[L].bubCam));const gb=el("div","rg");
   gb.append(fld(T[L].fModel,selEl(Object.keys(CAMS),I.model,v=>{
     I.model=v;const c=CAMS[v]||CAMS["Other camera"];
     if(!c.nd.map(x=>x==="Clear"?x:"ND"+x).includes(rc["ND Filter"]))rc["ND Filter"]="";
-    if(!c.fps.includes(rc.FPS))rc.FPS="24";persist();renderReport();
+    if(!c.fps.includes(rc.FPS))rc.FPS="24";persist();histPush();renderReport();
   },false)),fld(T[L].fLetter,inp("cam")));
   const cards=[...new Set([card,...R.rows.map(r=>r.Roll)].filter(Boolean))];
-  const cr=el("div","cardrow"),setCard=v=>{I.card=normCard(v);rc.clipAuto=true;persist();renderReport();};
+  const cr=el("div","cardrow"),setCard=v=>{I.card=normCard(v);rc.clipAuto=true;persist();histPush();renderReport();};
   cr.append(fld(T[L].fCardSel,selEl([...cards,["__n",T[L].newCard]],card,v=>{
     if(v==="__n"){const n=normCard(nextCard(card||cards[cards.length-1]||"")||prompt(T[L].cardPrompt)||"");if(n)setCard(n);else renderReport();}
     else setCard(v);
@@ -801,7 +852,8 @@ function renderReport(scrollNew){
   pv.onclick=()=>{repDate=dates[k-1];renderReport();};nx.onclick=()=>{repDate=dates[k+1];renderReport();};td.onclick=()=>{repDate=I.date;repQ="";renderReport();};
   const dsel=selEl(dates.map(d=>[d,dayLab(d)]),vd,v=>{repDate=v;repQ="";renderReport();},false);
   const q=el("input");q.type="search";q.placeholder=T[L].searchPh;q.value=repQ;q.onchange=()=>{repQ=q.value.trim();renderReport();};
-  nav.append(pv,dsel,nx,td,q);box.append(nav);
+  const un=el("button","btn alt","\u21B6 "+T[L].undoB),rd=el("button","btn alt","\u21B7 "+T[L].redoB);un.disabled=hpos<=0;rd.disabled=hpos>=hist.length-1;un.onclick=()=>histGo(-1);rd.onclick=()=>histGo(1);
+  nav.append(pv,dsel,nx,td,un,rd,q);box.append(nav);
   const rows=repQ?searchRows(repQ):R.rows.filter(r=>r.date===vd),groups=new Map();
   rows.forEach(r=>{const key=repQ?r.date:r.Roll;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});
   [...groups.entries()].forEach(([key,rs])=>{
@@ -817,16 +869,16 @@ function renderReport(scrollNew){
     b1.onclick=()=>addClip("");b2.onclick=()=>addClip("take");b3.onclick=()=>addClip("shot");bt.append(b1,b2,b3);nc.append(bt);box.append(nc);
     if(scrollNew&&nc.scrollIntoView)nc.scrollIntoView({block:"center"});
   }
-  const sc=el("div","card"),st=repSet(),gu=el("div","frm"),ui=el("input"),ti=el("input"),mine=R.rows.filter(r=>r.Roll===card);
-  sc.append(el("h3",null,T[L].repSync+(card?" - "+card:"")));
+  const sc=el("div","card"),st=repSet(),gu=el("div","frm"),ui=el("input"),ti=el("input"),dcards=dayCards(vd),dn=R.rows.filter(r=>r.date===vd).length,dsend=dcards.reduce((a,k)=>a+R.rows.filter(r=>r.Roll===k).length,0);
+  sc.append(el("h3",null,T[L].repSync+" - "+dayLab(vd)));
   ui.placeholder=T[L].urlL;ti.placeholder=T[L].tokL;ti.type="password";ui.value=st.url||"";ti.value=st.token||"";
   ui.onchange=ti.onchange=()=>{const s0=repSet();s0.url=ui.value.trim();s0.token=ti.value.trim();repSave(s0);};
   gu.append(ui,ti);sc.append(gu);
-  const sb=el("div","btns"),t1=el("button","btn alt",T[L].btnTest),t2=el("button","btn",T[L].btnSendCard+" ("+mine.length+")"),t3=el("button","btn alt",T[L].btnCsvCard);
-  t1.onclick=()=>repSend(true);t2.onclick=()=>repSend(false);t3.onclick=()=>dlFile(toCSV(mine),(card||"report")+".csv","text/csv");
+  const sb=el("div","btns"),t1=el("button","btn alt",T[L].btnTest),t2=el("button","btn",T[L].btnSendCard+" ("+dsend+" "+T[L].clipsW+", "+dcards.length+" "+T[L].cardsW+")"),t3=el("button","btn alt",T[L].btnCsvCard);t2.disabled=!dcards.length;t3.disabled=!dcards.length;
+  t1.onclick=()=>repSend();t2.onclick=()=>repSendDay(vd);t3.onclick=()=>dlFile(dayCSV(vd),((P.title||"production").replace(/[^A-Za-z0-9 _-]+/g,"").trim().replace(/\s+/g,"-"))+"_CameraReport_Day"+((R.rows.find(r=>r.date===vd)||{}).day||I.day||"")+"_"+vd+".csv","text/csv;charset=utf-8");
   sb.append(t1,t2,t3);sc.append(sb);
-  const stt=repMsg||(card?(R.dirty[card]?T[L].notSent:(R.sent[card]?T[L].inSync+" "+T[L].lastSent+R.sent[card]:"")):"");
-  sc.append(el("p",R.dirty[card]&&!repMsg?"bad":"mut",stt));box.append(sc);
+  const dd=dcards.filter(k=>R.dirty[k]),stt=repMsg||(dd.length?T[L].notSent+" ("+dd.join(", ")+")":(dcards.length&&dcards.every(k=>R.sent[k])?T[L].inSync+" "+T[L].lastSent+R.sent[dcards[dcards.length-1]]:""));
+  sc.append(el("p",dd.length&&!repMsg?"bad":"mut",stt));box.append(sc);
 }
 const MOTIF={petal:'<svg viewBox="0 0 100 100" fill="currentColor"><g transform="translate(50 50)"><ellipse cx="0" cy="-23" rx="12" ry="21"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(72)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(144)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(216)"/><ellipse cx="0" cy="-23" rx="12" ry="21" transform="rotate(288)"/></g></svg>'};
 const THEMES={
