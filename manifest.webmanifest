@@ -1,6 +1,6 @@
 {
- "name": "Cinebible",
- "short_name": "Cinebible",
+ "name": "CineBible",
+ "short_name": "CineBible",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
