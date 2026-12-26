@@ -1,5 +1,5 @@
-// CineBible - offline cache (LeeDev). Change V when you upload a new version.
-const V = "cinebible-v0.19.0", LIB = "cinebible-lib";
+// Cinebible - offline cache (LeeDev). Change V when you upload a new version.
+const V = "cinebible-v0.20.0", LIB = "cinebible-lib";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => c.add(new Request(f, {cache: "reload"}))))).then(() => self.skipWaiting()));
